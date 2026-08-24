@@ -1,0 +1,507 @@
+/* Dark Mode Styles */
+body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6,
+body.dark-mode section h2 {
+    color: var(--white) !important;
+}
+
+body.dark-mode header {
+    background-color: #0A0A0A;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .footer-logo img,
+body.dark-mode .auth-brand img {
+    filter: brightness(0) invert(1) !important;
+}
+
+body.dark-mode .hamburger span {
+    background-color: var(--white) !important;
+}
+
+body.dark-mode .brand-name,
+body.dark-mode .nav-link,
+body.dark-mode .footer-logo .brand-name,
+body.dark-mode .auth-brand span {
+    color: var(--white) !important;
+}
+
+body.dark-mode .icon-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: var(--white);
+}
+
+body.dark-mode .settings-menu {
+    background: #1A1A1A !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-mode .settings-item {
+    color: var(--white) !important;
+}
+
+body.dark-mode .settings-item:hover {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--accent) !important;
+}
+
+body.dark-mode .bg-secondary {
+    background-color: #1A1A1A !important;
+}
+
+body.dark-mode .card,
+body.dark-mode .calc-box,
+body.dark-mode .booking-box,
+body.dark-mode .service-card,
+body.dark-mode .case-card,
+body.dark-mode .blog-card,
+body.dark-mode .sidebar-card,
+body.dark-mode .contact-form-box,
+body.dark-mode .info-card,
+body.dark-mode .tl-content,
+body.dark-mode .value-card,
+body.dark-mode .team-card,
+body.dark-mode .pricing-calculator-col,
+body.dark-mode .ba-card,
+body.dark-mode .calc-card,
+body.dark-mode .pricing-dark-calc-wrapper,
+body.dark-mode .pricing-dark-card {
+    background-color: #1E1E1E !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group select,
+body.dark-mode .form-group textarea,
+body.dark-mode .sidebar-search input {
+    background-color: #2A2A2A;
+    border-color: #333;
+    color: var(--white);
+}
+
+body.dark-mode .form-group label {
+    color: var(--secondary);
+}
+
+body.dark-mode .mobile-nav {
+    background-color: var(--primary);
+}
+
+body.dark-mode .mobile-nav hr {
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+body.dark-mode select {
+    background-color: #2A2A2A !important;
+    color: var(--white) !important;
+}
+
+body.dark-mode footer {
+    background-color: #0A0A0A;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .footer-links h4 {
+    color: var(--accent);
+}
+
+body.dark-mode .footer-logo p,
+body.dark-mode .footer-links p,
+body.dark-mode .footer-links ul,
+body.dark-mode .footer-links a,
+body.dark-mode .footer-bottom p {
+    color: #ccc;
+}
+
+body.dark-mode .social-link {
+    color: var(--white);
+}
+
+body.dark-mode .social-link:hover {
+    color: var(--accent);
+}
+
+body.dark-mode section {
+    background-color: var(--bg-dark) !important;
+}
+
+
+
+body.dark-mode .theme-cta {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+body.dark-mode .theme-cta h2,
+body.dark-mode .theme-cta p {
+    color: var(--white);
+}
+
+body.dark-mode .theme-cta .btn-outline {
+    border-color: var(--white);
+    color: var(--white);
+}
+
+body.dark-mode .footer-links h4,
+body.dark-mode .footer-links p,
+body.dark-mode .footer-links ul {
+    text-align: left;
+}
+
+body.dark-mode .btn-outline:hover {
+    background-color: var(--accent);
+    color: var(--white);
+}
+
+/* Pricing cards dark mode */
+body.dark-mode .pricing-card {
+    background-color: #1E1E1E !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+body.dark-mode .pricing-card h3,
+body.dark-mode .pricing-card .price,
+body.dark-mode .pricing-card .price span,
+body.dark-mode .pricing-card .pricing-features li {
+    color: var(--white) !important;
+}
+
+body.dark-mode .pricing-features li i {
+    color: var(--accent) !important;
+}
+
+/* Blank cards dark mode */
+body.dark-mode .blank-card {
+    background-color: #1E1E1E !important;
+}
+
+body.dark-mode .blank-info h3,
+body.dark-mode .blank-info p {
+    color: var(--white) !important;
+}
+
+/* CTA2 dark mode - uses accent shade instead of pure primary */
+body.dark-mode .cta2 {
+    background: #0a0a0a !important;
+}
+
+body.dark-mode .milestone-section {
+    background: #0a0a0a !important;
+}
+
+body.dark-mode .cta2 h2,
+body.dark-mode .milestone-section h2 {
+    color: var(--white) !important;
+}
+
+body.dark-mode .cta2 p {
+    color: var(--secondary) !important;
+}
+
+/* --- Added Premium Dark Mode Fixes --- */
+
+/* 1. Primary Button Hover Styles in Dark Mode (Headers, Login Page, Register Page) */
+body.dark-mode .btn-primary:hover,
+body.dark-mode .btn-login:hover,
+body.dark-mode .btn-auth:hover {
+    background-color: var(--white) !important;
+    color: var(--primary) !important;
+    border-color: var(--white) !important;
+    transform: translateY(-3px);
+}
+
+/* 2. RTL and Theme Toggle Button Hover Styles in Dark Mode */
+body.dark-mode .icon-btn:hover {
+    background-color: var(--accent) !important;
+    color: var(--white) !important;
+    border-color: var(--accent) !important;
+}
+
+/* 3. Active Nav Link Highlights in Dark Mode (Desktop and Mobile Drawer) */
+body.dark-mode .nav-link:hover,
+body.dark-mode .nav-link.active {
+    color: var(--accent) !important;
+}
+
+/* 4. Back to Top Button Dark Mode Hover State */
+body.dark-mode .back-to-top:hover {
+    background-color: var(--white) !important;
+    color: var(--primary) !important;
+    border-color: var(--white) !important;
+}
+
+/* 5. Calendar & Booking Dark Mode Support */
+body.dark-mode .calendar-sidebar {
+    background-color: #252525 !important;
+    border-color: #383838 !important;
+}
+
+body.dark-mode .calendar-sidebar h3 {
+    color: var(--white) !important;
+}
+
+body.dark-mode .calendar-sidebar p {
+    color: #aaa !important;
+}
+
+body.dark-mode .selected-info div {
+    background-color: #1A1A1A !important;
+    color: var(--white) !important;
+    border-color: #383838 !important;
+}
+
+body.dark-mode .selected-info div:hover {
+    background-color: #252525 !important;
+    border-color: var(--accent) !important;
+}
+
+body.dark-mode .selected-info div i {
+    color: var(--accent) !important;
+}
+
+body.dark-mode .calendar-nav h4 {
+    color: var(--white) !important;
+}
+
+body.dark-mode .calendar-grid-header span {
+    color: #888 !important;
+}
+
+body.dark-mode .day {
+    color: var(--white) !important;
+}
+
+body.dark-mode .day.disabled {
+    color: #444 !important;
+}
+
+body.dark-mode .day.empty {
+    background: transparent !important;
+}
+
+body.dark-mode .day.today {
+    color: var(--accent) !important;
+    text-decoration: underline !important;
+}
+
+body.dark-mode .day.active {
+    background-color: var(--accent) !important;
+    color: var(--white) !important;
+}
+
+body.dark-mode .day:hover:not(.empty):not(.disabled):not(.active) {
+    background: rgba(196, 122, 44, 0.2) !important;
+    color: var(--accent) !important;
+}
+
+body.dark-mode .time-selection {
+    border-top-color: #383838 !important;
+}
+
+body.dark-mode .time-selection h5 {
+    color: var(--white) !important;
+}
+
+body.dark-mode .time-slot {
+    background-color: #252525 !important;
+    color: var(--white) !important;
+    border-color: #383838 !important;
+}
+
+body.dark-mode .time-slot:hover {
+    border-color: var(--accent) !important;
+    color: var(--accent) !important;
+}
+
+body.dark-mode .time-slot.active {
+    background-color: var(--accent) !important;
+    color: var(--white) !important;
+    border-color: var(--accent) !important;
+}
+
+/* 6. About Page Cards Text Visibility in Dark Mode */
+body.dark-mode .value-card-content p,
+body.dark-mode .team-info p {
+    color: #ccc !important;
+}
+
+body.dark-mode .team-role {
+    color: var(--accent) !important;
+    font-weight: 600;
+}
+
+/* 7. Blog Page Sidebar Buttons Dark Mode Visibility & Hover Styles */
+body.dark-mode .sidebar-search button {
+    background-color: var(--accent) !important;
+    color: var(--white) !important;
+}
+
+body.dark-mode .newsletter-form button {
+    background-color: var(--accent) !important;
+    color: var(--white) !important;
+}
+
+body.dark-mode .sidebar-search button:hover,
+body.dark-mode .newsletter-form button:hover {
+    background-color: var(--white) !important;
+    color: var(--primary) !important;
+}
+
+/* 8. Recent Posts Post Title Dark Mode Visibility & Hover States */
+body.dark-mode .recent-post-info a {
+    color: var(--white) !important;
+    transition: var(--transition);
+}
+
+body.dark-mode .recent-post-info a:hover {
+    color: var(--accent) !important;
+}
+
+/* 9. Global Text Contrast Fixes in Dark Mode */
+body.dark-mode p,
+body.dark-mode li,
+body.dark-mode .section-subheading,
+body.dark-mode .pricing-calculator-col p,
+body.dark-mode .ba-info p,
+body.dark-mode .pricing-dark-features li,
+body.dark-mode .form-group label {
+    color: #e0e0e0 !important;
+}
+
+body.dark-mode .pricing-dark-card h3,
+body.dark-mode .pricing-dark-card .price {
+    color: var(--white) !important;
+}
+
+/* 10. Estimated Total Dynamic Dark Mode Background */
+body.dark-mode .calc-result {
+    background-color: #252525 !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: var(--white) !important;
+}
+
+body.dark-mode .calc-result div {
+    color: #FFFFFF !important; /* Pure white labels in dark mode */
+    opacity: 1 !important;
+}
+
+body.dark-mode .calc-result .price {
+    color: #FFAD4A !important; /* High contrast gold/copper highlights for dark mode readability */
+}
+
+/* 11. Custom Premium High Contrast Section Subheading in Dark Mode */
+body.dark-mode .section-subheading {
+    color: #FFFFFF !important; /* Pure white for maximum visibility */
+    font-weight: 600 !important; /* Slightly bolder for robust reading shape */
+    opacity: 1 !important;
+}
+
+/* 12. Custom Responsive Dual-Tone High Legibility Typography in Dark Mode (excluding Heroes) */
+body.dark-mode section h2 {
+    color: #FFAD4A !important; /* Premium high contrast copper gold for section titles in dark mode */
+}
+
+body.dark-mode .card h3,
+body.dark-mode .card h4,
+body.dark-mode .service-card h3,
+body.dark-mode .service-card h4,
+body.dark-mode .case-card h3,
+body.dark-mode .case-card h4,
+body.dark-mode .blog-card h3,
+body.dark-mode .blog-card h4,
+body.dark-mode .sidebar-card h3,
+body.dark-mode .sidebar-card h4,
+body.dark-mode .info-card h3,
+body.dark-mode .info-card h4,
+body.dark-mode .value-card h3,
+body.dark-mode .value-card h4,
+body.dark-mode .team-card h3,
+body.dark-mode .team-card h4,
+body.dark-mode .pricing-card h3,
+body.dark-mode .pricing-card h4,
+body.dark-mode .pricing-dark-card h3,
+body.dark-mode .pricing-dark-card h4,
+body.dark-mode .blank-card h3,
+body.dark-mode .blank-card h4,
+body.dark-mode .capability-card h3,
+body.dark-mode .capability-card h4,
+body.dark-mode .testimonial-user-info h4,
+body.dark-mode .testimonial-bubble-card h4,
+body.dark-mode .ba-card h3,
+body.dark-mode .ba-card h4,
+body.dark-mode .recent-post-info a {
+    color: #D6C3A3 !important; /* Warm sand beige for card titles and name headings in dark mode */
+}
+
+/* --- Dark Mode Overrides for Pricing Section --- */
+body.dark-mode .pricing-dark-section {
+  background: var(--bg-dark) !important;
+  color: var(--text-dark) !important;
+}
+
+body.dark-mode .pricing-dark-section h2 {
+  color: var(--white) !important;
+}
+
+body.dark-mode .pricing-dark-section p,
+body.dark-mode .pricing-dark-section .section-subheading {
+  color: #E5DCD0 !important;
+}
+
+body.dark-mode .pricing-dark-card {
+  background: #1E1E1E !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-mode .pricing-dark-card.featured {
+  border: 2px solid var(--accent) !important;
+}
+
+body.dark-mode .pricing-dark-card h3 {
+  color: var(--white) !important;
+}
+
+body.dark-mode .pricing-dark-card .price span {
+  color: var(--gray) !important;
+}
+
+body.dark-mode .pricing-dark-features li {
+  color: #e0e0e0 !important;
+}
+
+body.dark-mode .pricing-dark-calc-wrapper {
+  background: #1E1E1E !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-mode .pricing-dark-calc-wrapper h3,
+body.dark-mode .pricing-dark-calc-wrapper label {
+  color: var(--white) !important;
+}
+
+body.dark-mode .pricing-dark-calc-wrapper select {
+  background-color: #242424 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: var(--white) !important;
+}
+
+body.dark-mode .pricing-dark-calc-wrapper .calc-result {
+  background: #252525 !important;
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  color: var(--white) !important;
+}

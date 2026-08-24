@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | Surfboard Workshop</title>
+  <meta name="description" content="Create a Surfboard Workshop account to track your custom board builds and repair status.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark-mode.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <style>
+    /* ── Auth Page Layout ── */
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(rgba(250, 248, 245, 0.8), rgba(245, 239, 235, 0.8)), url('assets/images/workshops-hero.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+    }
+
+    /* Top-right controls (outside card) */
+    .auth-controls {
+      position:fixed; top:20px; right:24px; display:flex; gap:12px; z-index:100;
+    }
+    .auth-controls .icon-btn { color:var(--primary); font-size:0.85rem; font-weight:700; background:rgba(0,0,0,.05);
+      border-radius:8px; min-width:44px; height:44px; display:flex; align-items:center; justify-content:center; padding: 0 10px; border: 1px solid rgba(0, 0, 0, 0.10); transition: var(--transition); }
+    .auth-controls .icon-btn:hover { background:var(--accent); color:#fff; border-color:var(--accent); }
+
+    /* Auth Card */
+    .auth-card {
+      background:#fff; border-radius:20px; padding:40px 48px; width:100%;
+      max-width:440px; box-shadow:0 20px 60px rgba(0,0,0,.4);
+      margin: 20px;
+    }
+
+    .auth-brand { 
+      display:flex; 
+      align-items:center; 
+      justify-content: center;
+      gap:12px; 
+      margin-bottom:24px; 
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    .auth-brand:hover { opacity: 0.8; }
+    .auth-brand img { width:44px; }
+    .auth-brand span { 
+      font-family:var(--font-heading); 
+      font-weight:700; 
+      font-size:1.6rem; 
+      color:var(--primary); 
+      letter-spacing: 1px;
+    }
+
+    .auth-title { text-align:center; font-size:1.8rem; margin-bottom:8px; color: var(--primary); }
+    .auth-sub   { text-align:center; color:var(--gray); font-size:.95rem; margin-bottom:24px; }
+
+    /* Dark Mode Auth Overrides */
+    body.dark-mode {
+      background: linear-gradient(rgba(10, 10, 10, 0.85), rgba(26, 26, 26, 0.85)), url('assets/images/workshops-hero.jpg') !important;
+    }
+    body.dark-mode .auth-controls .icon-btn {
+      color: #fff !important;
+      background: rgba(255, 255, 255, .15) !important;
+      border-color: rgba(255, 255, 255, 0.2) !important;
+    }
+    body.dark-mode .auth-controls .icon-btn:hover {
+      background: var(--accent) !important;
+      border-color: var(--accent) !important;
+      color: #fff !important;
+    }
+    body.dark-mode .auth-card {
+      background: #1a1a1a;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    body.dark-mode .auth-brand span,
+    body.dark-mode .auth-title {
+      color: var(--white);
+    }
+    body.dark-mode .auth-brand img {
+      filter: brightness(0) invert(1);
+    }
+    body.dark-mode .form-group label,
+    body.dark-mode .auth-sub,
+    body.dark-mode .auth-footer,
+    body.dark-mode .divider,
+    body.dark-mode .terms-group {
+      color: #aaa;
+    }
+    body.dark-mode .form-group input {
+      background: #2a2a2a;
+      border-color: #333;
+      color: #fff;
+    }
+    body.dark-mode .btn-social {
+      background: #2a2a2a;
+      border-color: #333;
+      color: #fff;
+    }
+    body.dark-mode .btn-social:hover {
+      background: #333;
+    }
+
+    .form-group { margin-bottom:16px; }
+    .form-group label { display:block; font-weight:600; font-size:.9rem; margin-bottom:6px; }
+    .form-group .input-wrap { position:relative; }
+    .form-group input { width:100%; padding:12px 44px 12px 14px; border:2px solid #eee;
+      border-radius:10px; font-size:1rem; font-family:var(--font-body); transition:var(--transition); }
+    .form-group input:focus { outline:none; border-color:var(--accent); }
+    .input-icon { position:absolute; right:14px; top:50%; transform:translateY(-50%); color:var(--gray); }
+    .toggle-pw { cursor:pointer; transition:var(--transition); }
+    .toggle-pw:hover { color:var(--accent) !important; }
+    .error-msg { color:#e53e3e; font-size:.8rem; margin-top:4px; display:none; }
+    .invalid input { border-color:#e53e3e; }
+    .invalid .error-msg { display:block; }
+
+    .terms-group { display:flex; gap:10px; align-items:flex-start; margin:16px 0; font-size:.85rem; color:var(--gray); }
+    .terms-group input { margin-top:3px; }
+    .terms-group a { color:var(--accent); font-weight:600; }
+
+    .btn-auth { width:100%; padding:14px; font-size:1rem; border-radius:10px; margin-top:8px; }
+    .divider { display:flex; align-items:center; gap:12px; margin:20px 0; color:var(--gray); font-size:.88rem; }
+    .divider::before, .divider::after { content:''; flex:1; height:1px; background:#eee; }
+
+    .btn-social { width:100%; padding:12px; border-radius:10px; border:2px solid #eee;
+      background:#fff; font-size:.95rem; font-weight:600; cursor:pointer; display:flex;
+      align-items:center; justify-content:center; gap:10px; transition:var(--transition); margin-bottom:12px; }
+    .btn-social:hover { border-color:var(--accent); background:#faf8f5; }
+    .btn-social img { width:18px; height:18px; }
+
+    .auth-footer { text-align:center; margin-top:20px; font-size:.9rem; color:var(--gray); }
+    .auth-footer a { color:var(--accent); font-weight:600; }
+
+    @media(max-width:480px){ 
+      .auth-card { padding:32px 24px; margin-top: 80px; } 
+      .auth-controls { top: 15px; right: 15px; gap: 8px; }
+    }
+    @media(max-width:380px) {
+      .auth-brand span {
+        font-size: 1.3rem;
+      }
+      .auth-title {
+        font-size: 1.5rem;
+      }
+    }
+    @media(max-width:360px) {
+      .auth-controls {
+        position: absolute;
+      }
+      .auth-card {
+        margin-top: 100px;
+        margin-bottom: 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top-right controls (outside card) -->
+  <div class="auth-controls">
+    <div class="settings-dropdown">
+        <button class="icon-btn" id="settings-toggle" title="Settings">
+            <i class="fas fa-cog"></i>
+        </button>
+        <div class="settings-menu">
+            <button class="settings-item" id="rtl-toggle" title="Toggle RTL">
+                <i class="fas fa-language"></i>
+                <span>RTL Mode</span>
+            </button>
+            <button class="settings-item" id="theme-toggle" title="Toggle Theme">
+                <i class="fas fa-moon theme-icon"></i>
+                <span>Dark Theme</span>
+            </button>
+        </div>
+    </div>
+  </div>
+
+  <!-- Auth Card -->
+  <div class="auth-card">
+
+    <!-- Brand Logo & Name -->
+    <a href="index.html" class="auth-brand" style="display: flex; align-items: center; gap: 12px; text-decoration: none; justify-content: center; margin-bottom: 24px;">
+      <svg class="logo" viewBox="0 0 100 100" style="width: 52px; height: 52px; flex-shrink: 0;">
+          <defs>
+              <linearGradient id="logo-grad-auth" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#C47A2C" />
+                  <stop offset="40%" stop-color="#DE9447" />
+                  <stop offset="100%" stop-color="#F9D29F" />
+              </linearGradient>
+              <filter id="shadow-auth" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3"/>
+              </filter>
+          </defs>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad-auth)" stroke-width="3" stroke-linecap="round" />
+          <path d="M 15,65 C 25,65 35,50 48,38 C 58,28 72,25 83,32 C 70,15 54,16 43,28 C 32,40 22,55 15,55 Z" fill="url(#logo-grad-auth)" filter="url(#shadow-auth)" />
+          <path d="M 22,75 C 32,75 42,62 52,50 C 62,38 74,34 82,39 C 71,25 58,26 49,38 C 40,50 30,65 22,65 Z" fill="url(#logo-grad-auth)" fill-opacity="0.45" />
+          <g transform="rotate(-20, 50, 50)" filter="url(#shadow-auth)">
+              <path d="M 50,8 C 38,28 36,68 50,92 Z" fill="#914D12" />
+              <path d="M 50,8 C 62,28 64,68 50,92 Z" fill="url(#logo-grad-auth)" />
+              <line x1="50" y1="8" x2="50" y2="92" stroke="#FFFFFF" stroke-width="2" />
+              <line x1="44" y1="58" x2="56" y2="58" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8" />
+              <line x1="43" y1="66" x2="57" y2="66" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8" />
+          </g>
+      </svg>
+      <span>SURFBOARD</span>
+    </a>
+
+    <h1 class="auth-title">Create Account</h1>
+    <p class="auth-sub">Join the Surfboard workshop community</p>
+
+    <form id="register-form" novalidate>
+      <div class="form-group" id="grp-name">
+        <label for="name">Full Name</label>
+        <div class="input-wrap">
+          <input type="text" id="name" name="name" placeholder="">
+          <i class=""></i>
+        </div>
+        <div class="error-msg">Please enter your name.</div>
+      </div>
+
+      <div class="form-group" id="grp-email">
+        <label for="email">Email Address</label>
+        <div class="input-wrap">
+          <input type="email" id="email" name="email" placeholder="">
+          <i class=""></i>
+        </div>
+        <div class="error-msg">Enter a valid email address.</div>
+      </div>
+
+      <div class="form-group" id="grp-pw">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <input type="password" id="password" name="password" placeholder="">
+          <i class="fas fa-eye input-icon toggle-pw" id="toggle-pw"></i>
+        </div>
+        <div class="error-msg">Password must be at least 6 characters.</div>
+      </div>
+
+      <div class="form-group" id="grp-cpw">
+        <label for="confirm-password">Confirm Password</label>
+        <div class="input-wrap">
+          <input type="password" id="confirm-password" name="confirm-password" placeholder="">
+          <i class="fas fa-eye input-icon toggle-pw"></i>
+        </div>
+        <div class="error-msg">Passwords do not match.</div>
+      </div>
+
+      <div class="terms-group" id="grp-terms">
+        <input type="checkbox" id="terms" name="terms">
+        <label for="terms">I accept the <a href="#">Terms & Conditions</a></label>
+      </div>
+      <div class="error-msg" style="display:none; color:#e53e3e; font-size:.8rem; margin-top:-10px; margin-bottom:10px;" id="terms-error">You must accept the terms.</div>
+
+      <button type="submit" class="btn btn-primary btn-auth">
+        <i class=""></i> Register
+      </button>
+    </form>
+
+    <div class="divider">or register with</div>
+
+    <button class="btn-social">
+      <img src="https://cdn-icons-png.flaticon.com/512/0/747.png" alt="Apple">
+      Continue with Apple
+    </button>
+    <button class="btn-social">
+      <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="Email">
+      Continue with Email
+    </button>
+
+    <div class="auth-footer">
+      Already have an account? <a href="login.html">Login here</a>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Password visibility toggle
+    document.getElementById('toggle-pw').addEventListener('click', function(){
+      const pw = document.getElementById('password');
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+      this.className = pw.type === 'password' ? 'fas fa-eye input-icon toggle-pw' : 'fas fa-eye-slash input-icon toggle-pw';
+    });
+
+    // Register validation
+    document.getElementById('register-form').addEventListener('submit', function(e){
+      e.preventDefault();
+      let ok = true;
+      
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const pw = document.getElementById('password');
+      const cpw = document.getElementById('confirm-password');
+      const terms = document.getElementById('terms');
+      
+      const gN = document.getElementById('grp-name');
+      const gE = document.getElementById('grp-email');
+      const gP = document.getElementById('grp-pw');
+      const gC = document.getElementById('grp-cpw');
+      const te = document.getElementById('terms-error');
+
+      if(name.value.trim() === ""){ gN.classList.add('invalid'); ok=false; } else gN.classList.remove('invalid');
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){ gE.classList.add('invalid'); ok=false; } else gE.classList.remove('invalid');
+      if(pw.value.length < 6){ gP.classList.add('invalid'); ok=false; } else gP.classList.remove('invalid');
+      if(cpw.value !== pw.value || cpw.value === ""){ gC.classList.add('invalid'); ok=false; } else gC.classList.remove('invalid');
+      if(!terms.checked){ te.style.display = 'block'; ok=false; } else te.style.display = 'none';
+
+      if(ok) alert('Registration successful! Redirecting to login...');
+    });
+  </script>
+</body>
+</html>

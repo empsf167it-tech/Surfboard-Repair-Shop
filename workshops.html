@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshops | Surfboard – Shaping Tips, Repair Guides & Surf Culture</title>
+  <meta name="description" content="Read expert articles on surfboard shaping techniques, ding repair tutorials, glassing guides, and surf culture from the Surfboard Workshop team.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark-mode.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <style>
+
+    /* Blog Layout */
+    .blog-layout { display:grid; grid-template-columns:1fr 320px; gap:48px; max-width:1200px; margin:0 auto; }
+    @media(max-width:1024px){ .blog-layout { grid-template-columns:1fr; } }
+
+
+    /* Blog Cards */
+    .blog-grid { display:flex; flex-direction:column; gap:32px; }
+    .blog-card { background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); display:flex; flex-wrap:wrap; transition:var(--transition); align-items: stretch; }
+    .blog-card:hover { transform:translateY(-4px); }
+    .blog-card img {
+      width: 320px;
+      min-height: 220px;
+      height: auto;
+      object-fit: cover;
+      flex-shrink: 0;
+      align-self: stretch;
+    }
+    .blog-card-body { flex:1; padding:32px; min-width:260px; text-align:left; }
+    .blog-meta { display:flex; gap:16px; align-items:center; font-size:.85rem; color:var(--gray); margin-bottom:12px; flex-wrap:wrap; }
+    .blog-tag { background:var(--accent); color:#fff; padding:3px 12px; border-radius:50px; font-size:.75rem; font-weight:600; }
+    .blog-card-body h3 { text-align:left; margin-bottom:12px; font-size:1.3rem; }
+    .blog-card-body p { text-align:left; }
+    .read-more { color:var(--accent); font-weight:600; display:inline-flex; align-items:center; gap:6px; margin-top:16px; }
+    .read-more:hover { gap:10px; }
+
+    @media(max-width:640px){ .blog-card img { width:100%; height:200px; } .blog-card-body h3 { font-size:1.1rem; } }
+
+    /* Sidebar */
+    .sidebar { display:flex; flex-direction:column; gap:32px; }
+    .sidebar-card { background:#fff; border-radius:var(--radius); padding:28px; box-shadow:var(--shadow); }
+    .sidebar-card h4 { text-align:center; margin-bottom:20px; color:var(--primary); }
+    .sidebar-search { display:flex; border:2px solid #eee; border-radius:8px; overflow:hidden; }
+    .sidebar-search input { flex:1; padding:12px; border:none; outline:none; font-size:.95rem; }
+    .sidebar-search button {
+      padding: 12px 16px;
+      background: var(--accent);
+      border: none;
+      color: #fff;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .sidebar-search button:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+    .category-list li { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-bottom:1px solid #eee; }
+    .category-list li:last-child { border:none; }
+    .cat-count { background:var(--secondary); color:var(--primary); padding:3px 10px; border-radius:50px; font-size:.8rem; font-weight:600; }
+    .newsletter-form { display:flex; flex-direction:column; gap:12px; }
+    .newsletter-form input { padding:12px; border:2px solid #eee; border-radius:8px; font-size:.95rem; }
+    .newsletter-form button {
+      padding: 14px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .newsletter-form button:hover {
+      background: var(--primary);
+      color: var(--white);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .recent-post { display:flex; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid #eee; }
+    .recent-post:last-child { border:none; }
+    .recent-post img { width:70px; height:60px; object-fit:cover; border-radius:8px; flex-shrink:0; }
+    .recent-post-info { font-size:.88rem; }
+    .recent-post-info a { font-weight:600; color:var(--primary); line-height:1.3; display:block; }
+    .recent-post-info span { color:var(--gray); }
+
+    /* Mobile Search Container (hidden on desktop) */
+    .mobile-search-container {
+      display: none;
+      max-width: 1200px;
+      margin: 0 auto 32px auto;
+    }
+
+    /* Responsive Sidebar Grid Overrides */
+    @media (max-width: 1024px) {
+      .mobile-search-container {
+        display: block !important;
+      }
+      .sidebar {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 32px !important;
+      }
+      .sidebar > .sidebar-card:nth-child(1) {
+        display: none !important;
+      }
+      .sidebar > .sidebar-card:nth-child(4) {
+        grid-column: span 2 !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .sidebar {
+        grid-template-columns: 1fr !important;
+      }
+      .sidebar > .sidebar-card:nth-child(4) {
+        grid-column: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="logo-container" style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <svg class="logo" viewBox="0 0 100 100" style="width: 52px; height: 52px; flex-shrink: 0;">
+            <defs>
+                <linearGradient id="logo-grad-header" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#C47A2C" />
+                    <stop offset="40%" stop-color="#DE9447" />
+                    <stop offset="100%" stop-color="#F9D29F" />
+                </linearGradient>
+                <filter id="shadow-header" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3"/>
+                </filter>
+            </defs>
+            <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad-header)" stroke-width="3" stroke-linecap="round" />
+            <path d="M 15,65 C 25,65 35,50 48,38 C 58,28 72,25 83,32 C 70,15 54,16 43,28 C 32,40 22,55 15,55 Z" fill="url(#logo-grad-header)" filter="url(#shadow-header)" />
+            <path d="M 22,75 C 32,75 42,62 52,50 C 62,38 74,34 82,39 C 71,25 58,26 49,38 C 40,50 30,65 22,65 Z" fill="url(#logo-grad-header)" fill-opacity="0.45" />
+            <g transform="rotate(-20, 50, 50)" filter="url(#shadow-header)">
+                <path d="M 50,8 C 38,28 36,68 50,92 Z" fill="#914D12" />
+                <path d="M 50,8 C 62,28 64,68 50,92 Z" fill="url(#logo-grad-header)" />
+                <line x1="50" y1="8" x2="50" y2="92" stroke="#FFFFFF" stroke-width="2" />
+                <line x1="44" y1="58" x2="56" y2="58" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8" />
+                <line x1="43" y1="66" x2="57" y2="66" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8" />
+            </g>
+        </svg>
+        <span class="brand-name">SURFBOARD</span>
+      </a>
+    </div>
+    <nav class="header-center">
+      <ul class="nav-menu">
+        <li><a href="index.html"    class="nav-link">Home</a></li>
+        <li><a href="workshop-showcase.html" class="nav-link">Workshop Showcase</a></li>
+        <li><a href="about.html"    class="nav-link">About</a></li>
+
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="pricing.html"  class="nav-link">Pricing</a></li>
+        <li><a href="workshops.html" class="nav-link active">Workshops</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="contact.html"  class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <div class="settings-dropdown">
+        <button class="icon-btn" id="settings-toggle" title="Settings"><i class="fas fa-cog"></i></button>
+        <div class="settings-menu">
+          <button class="settings-item" id="rtl-toggle" title="Toggle RTL">
+            <i class="fas fa-language"></i>
+            <span>RTL Mode</span>
+          </button>
+          <button class="settings-item" id="theme-toggle" title="Toggle Theme">
+            <i class="fas fa-moon theme-icon"></i>
+            <span>Dark Theme</span>
+          </button>
+        </div>
+      </div>
+      <a href="login.html" class="btn btn-primary btn-login">Login</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="overlay"></div>
+  <div class="mobile-nav">
+    <a href="index.html"    class="nav-link">Home</a>
+    <a href="workshop-showcase.html" class="nav-link">Workshop Showcase</a>
+    <a href="about.html"    class="nav-link">About</a>
+
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="pricing.html"  class="nav-link">Pricing</a>
+    <a href="workshops.html" class="nav-link active">Workshops</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="contact.html"  class="nav-link">Contact</a>
+    <hr style="border-color:rgba(255,255,255,.15);">
+    <div class="mobile-controls-row">
+        <button class="icon-btn" id="mobile-rtl-toggle"><i class="fas fa-language"></i> RTL</button>
+        <button class="icon-btn" id="mobile-theme-toggle"><i class="fas fa-moon theme-icon"></i> Theme</button>
+    </div>
+    <a href="login.html" class="btn btn-primary" style="margin-top:8px;">Login</a>
+  </div>
+
+  <main>
+    <div class="page-hero blog" style="background-image: url('assets/images/workshops-hero.jpg');">
+      <h1>Board Workshops</h1>
+      <p>The Workshop Journal. Tales from the shaping bay, repair tips, and ocean wisdom.</p>
+      
+    </div>
+
+    <section>
+      <!-- Mobile/Tablet Search (Visible on <= 1024px) -->
+      <div class="mobile-search-container">
+        <div class="sidebar-card" style="margin-bottom: 0;">
+          <h4>Search</h4>
+          <div class="sidebar-search">
+            <input type="search" placeholder="Search articles...">
+            <button><i class="fas fa-search"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="blog-layout">
+
+        <!-- Posts -->
+        <div class="blog-grid">
+
+          <div class="blog-card fade-in">
+            <img src="assets/images/pu-vs-eps.jpg" alt="PU vs EPS">
+            <div class="blog-card-body">
+              <div class="blog-meta">
+                <span class="blog-tag">Blanks</span>
+                <span><i class="fas fa-calendar"></i> May 1, 2026</span>
+                <span><i class="fas fa-user"></i> Jake Moreno</span>
+              </div>
+              <h3>PU vs EPS: Which Blank is Right for You?</h3>
+              <p>Breaking down the performance, flex, and durability differences between polyester and epoxy foam blanks to help you make the right choice.</p>
+              <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="blog-card fade-in">
+            <img src="https://yeti-webmedia.imgix.net/m/7602788412d4f136/original/230141_Stories_HowToRepairASurfboardDing_Hero_Desktop.jpg?auto=format,compress" alt="Ding Repair Guide">
+            <div class="blog-card-body">
+              <div class="blog-meta">
+                <span class="blog-tag">Repair</span>
+                <span><i class="fas fa-calendar"></i> Apr 18, 2026</span>
+                <span><i class="fas fa-user"></i> Mia Torres</span>
+              </div>
+              <h3>5 Ding Repairs You Should Never DIY</h3>
+              <p>Some repairs seem simple but can permanently weaken your board's structure. Mia walks you through which jobs need a professional eye.</p>
+              <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="blog-card fade-in">
+            <img src="assets/images/glassing-schedules.jpg" alt="Glassing Guide">
+            <div class="blog-card-body">
+              <div class="blog-meta">
+                <span class="blog-tag">Glassing</span>
+                <span><i class="fas fa-calendar"></i> Apr 5, 2026</span>
+                <span><i class="fas fa-user"></i> Ryan Cole</span>
+              </div>
+              <h3>Understanding 4+4 vs 6+6 oz Glassing Schedules</h3>
+              <p>The weight of fiberglass you choose directly impacts your board's flex, strength, and weight. Ryan breaks down every option.</p>
+              <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+          <div class="blog-card fade-in">
+            <img src="https://cdn.prod.website-files.com/613f686e92b10d496b9a654f/62b5bc5c033756647b77ee26_Desktop.jpg" alt="Concave Guide">
+            <div class="blog-card-body">
+              <div class="blog-meta">
+                <span class="blog-tag">Shaping</span>
+                <span><i class="fas fa-calendar"></i> Mar 22, 2026</span>
+                <span><i class="fas fa-user"></i> Jake Moreno</span>
+              </div>
+              <h3>The Shaper's Guide to Concaves</h3>
+              <p>Single, double, vee — concave design is the invisible force that drives how your board flows through a turn.</p>
+              <a href="#" class="read-more">Read More <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-card">
+            <h4>Search</h4>
+            <div class="sidebar-search">
+              <input type="search" placeholder="Search articles...">
+              <button><i class="fas fa-search"></i></button>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h4>Categories</h4>
+            <ul class="category-list">
+              <li><a href="#">Shaping</a><span class="cat-count">8</span></li>
+              <li><a href="#">Ding Repair</a><span class="cat-count">12</span></li>
+              <li><a href="#">Glassing</a><span class="cat-count">6</span></li>
+              <li><a href="#">Blanks</a><span class="cat-count">4</span></li>
+              <li><a href="#">Surf Culture</a><span class="cat-count">9</span></li>
+            </ul>
+          </div>
+
+          <div class="sidebar-card">
+            <h4>Recent Posts</h4>
+            <div class="recent-post">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQ7IIcialCKPuKLvpTiw5xkKYSAQPuQ-M-qQ&s" alt="Post">
+              <div class="recent-post-info">
+                <a href="#">PU vs EPS Blanks Explained</a>
+                <span>May 1, 2026</span>
+              </div>
+            </div>
+            <div class="recent-post">
+              <img src="assets/images/diy-repairs-to-avoid.jpg" alt="Post">
+              <div class="recent-post-info">
+                <a href="#">5 DIY Repairs to Avoid</a>
+                <span>Apr 18, 2026</span>
+              </div>
+            </div>
+            <div class="recent-post">
+              <img src="https://dmpv0rmlw3a5q.cloudfront.net/optimized/3X/c/8/c81d11c4d758ed2412e040f0ea59fa0cf7cf951a_2_666x500.jpeg" alt="Post">
+              <div class="recent-post-info">
+                <a href="#">Glassing Weight Guide</a>
+                <span>Apr 5, 2026</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sidebar-card">
+            <h4>Newsletter</h4>
+            <p style="text-align:center;font-size:.9rem;margin-bottom:16px;">Get shaping tips straight to your inbox Subscribe for shaping tips and workshop updates.
+
+</p>
+            <!-- Mailchimp / ConvertKit Integration Point -->
+            <form class="newsletter-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+              <input type="email" name="email" placeholder="Your email address" required>
+              <button type="submit">Subscribe</button>
+            </form>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; text-decoration: none;">
+                    <svg class="logo" viewBox="0 0 100 100" style="width: 52px; height: 52px; flex-shrink: 0;">
+                        <defs>
+                            <linearGradient id="logo-grad-footer" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#C47A2C" />
+                                <stop offset="40%" stop-color="#DE9447" />
+                                <stop offset="100%" stop-color="#F9D29F" />
+                            </linearGradient>
+                            <filter id="shadow-footer" x="-20%" y="-20%" width="140%" height="140%">
+                                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3" />
+                            </filter>
+                        </defs>
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad-footer)" stroke-width="3"
+                            stroke-linecap="round" />
+                        <path
+                            d="M 15,65 C 25,65 35,50 48,38 C 58,28 72,25 83,32 C 70,15 54,16 43,28 C 32,40 22,55 15,55 Z"
+                            fill="url(#logo-grad-footer)" filter="url(#shadow-footer)" />
+                        <path
+                            d="M 22,75 C 32,75 42,62 52,50 C 62,38 74,34 82,39 C 71,25 58,26 49,38 C 40,50 30,65 22,65 Z"
+                            fill="url(#logo-grad-footer)" fill-opacity="0.45" />
+                        <g transform="rotate(-20, 50, 50)" filter="url(#shadow-footer)">
+                            <path d="M 50,8 C 38,28 36,68 50,92 Z" fill="#914D12" />
+                            <path d="M 50,8 C 62,28 64,68 50,92 Z" fill="url(#logo-grad-footer)" />
+                            <line x1="50" y1="8" x2="50" y2="92" stroke="#FFFFFF" stroke-width="2" />
+                            <line x1="44" y1="58" x2="56" y2="58" stroke="#FFFFFF" stroke-width="1.5"
+                                stroke-opacity="0.8" />
+                            <line x1="43" y1="66" x2="57" y2="66" stroke="#FFFFFF" stroke-width="1.5"
+                                stroke-opacity="0.8" />
+                        </g>
+                    </svg>
+                    <span class="brand-name">SURFBOARD</span>
+                </a>
+                <p style="font-size: 0.9rem; margin-bottom: 24px;">Crafting excellence for the ocean since
+                    1998. Your destination for premium shapes and expert repairs.</p>
+                <div class="social-links" style="display: flex; gap: 15px;">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-x"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="pricing.html">Repair Pricing</a></li>
+                    <li><a href="workshops.html">Workshops</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact Us</h4>
+                <p style="font-size: 0.9rem;"><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> 123 Ocean
+                    Drive, Malibu</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-envelope" style="margin-right: 8px;"></i>
+                    info@surfboard.com</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-phone" style="margin-right: 8px;"></i> (555) 123-4567</p>
+            </div>
+            <div class="footer-links">
+                <h4>Newsletter</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 16px;">Subscribe for shaping tips and workshop
+                    updates.</p>
+                <form action="#" style="display: flex; flex-direction: column; gap: 10px;">
+                    <input type="email" placeholder="Your Email"
+                        style="padding: 10px; border-radius: 8px; border: none; outline: none;">
+                    <button class="btn btn-primary" style="padding: 10px; font-size: 0.9rem;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Surfboard Shaping & Repair. All rights reserved.</p>
+        </div>
+    </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+

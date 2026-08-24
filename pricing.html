@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Repair Pricing & Rates | Surfboard – Shaping, Repair & Glassing</title>
+  <meta name="description"
+    content="Professional surfboard ding repair, structural snapped board rebuilds, fin box replacements, and waterlog restorations pricing at the Surfboard Workshop.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark-mode.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <style>
+    /* FAQ Accordion Styling */
+    .faq-section {
+      padding: calc(var(--spacing) * 12) 8%;
+      background: var(--bg-light);
+      position: relative;
+    }
+    .faq-container {
+      max-width: 800px;
+      margin: 48px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .faq-item {
+      background: var(--white);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+    .faq-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    .faq-question {
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary);
+      user-select: none;
+    }
+    .faq-question i {
+      color: var(--accent);
+      transition: transform 0.3s ease;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), padding 0.35s ease;
+      padding: 0 24px;
+      color: #555555;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      border-top: 1px solid transparent;
+      text-align: left;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 250px;
+      padding: 20px 24px 24px;
+      border-top-color: rgba(0, 0, 0, 0.05);
+    }
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+    }
+    
+    /* Dark mode support for FAQ */
+    body.dark-mode .faq-section {
+      background-color: var(--bg-dark);
+    }
+    body.dark-mode .faq-item {
+      background-color: #1E1E1E !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    }
+    body.dark-mode .faq-question {
+      color: var(--white) !important;
+    }
+    body.dark-mode .faq-answer {
+      color: #ccc !important;
+    }
+    body.dark-mode .faq-item.active .faq-answer {
+      border-top-color: rgba(255, 255, 255, 0.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="logo-container"
+        style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <svg class="logo" viewBox="0 0 100 100" style="width: 52px; height: 52px; flex-shrink: 0;">
+            <defs>
+                <linearGradient id="logo-grad-header" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#C47A2C" />
+                    <stop offset="40%" stop-color="#DE9447" />
+                    <stop offset="100%" stop-color="#F9D29F" />
+                </linearGradient>
+                <filter id="shadow-header" x="-20%" y="-20%" width="140%" height="140%">
+                    <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3"/>
+                </filter>
+            </defs>
+            <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad-header)" stroke-width="3" stroke-linecap="round" />
+            <path d="M 15,65 C 25,65 35,50 48,38 C 58,28 72,25 83,32 C 70,15 54,16 43,28 C 32,40 22,55 15,55 Z" fill="url(#logo-grad-header)" filter="url(#shadow-header)" />
+            <path d="M 22,75 C 32,75 42,62 52,50 C 62,38 74,34 82,39 C 71,25 58,26 49,38 C 40,50 30,65 22,65 Z" fill="url(#logo-grad-header)" fill-opacity="0.45" />
+            <g transform="rotate(-20, 50, 50)" filter="url(#shadow-header)">
+                <path d="M 50,8 C 38,28 36,68 50,92 Z" fill="#914D12" />
+                <path d="M 50,8 C 62,28 64,68 50,92 Z" fill="url(#logo-grad-header)" />
+                <line x1="50" y1="8" x2="50" y2="92" stroke="#FFFFFF" stroke-width="2" />
+                <line x1="44" y1="58" x2="56" y2="58" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8" />
+                <line x1="43" y1="66" x2="57" y2="66" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8" />
+            </g>
+        </svg>
+        <span class="brand-name">SURFBOARD</span>
+      </a>
+    </div>
+    <nav class="header-center">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="workshop-showcase.html" class="nav-link">Workshop Showcase</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="pricing.html" class="nav-link active">Pricing</a></li>
+        <li><a href="workshops.html" class="nav-link">Workshops</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <div class="settings-dropdown">
+        <button class="icon-btn" id="settings-toggle" title="Settings"><i class="fas fa-cog"></i></button>
+        <div class="settings-menu">
+          <button class="settings-item" id="rtl-toggle" title="Toggle RTL">
+            <i class="fas fa-language"></i>
+            <span>RTL Mode</span>
+          </button>
+          <button class="settings-item" id="theme-toggle" title="Toggle Theme">
+            <i class="fas fa-moon theme-icon"></i>
+            <span>Dark Theme</span>
+          </button>
+        </div>
+      </div>
+      <a href="login.html" class="btn btn-primary btn-login">Login</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="overlay"></div>
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="workshop-showcase.html" class="nav-link">Workshop Showcase</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="pricing.html" class="nav-link active">Pricing</a>
+    <a href="workshops.html" class="nav-link">Workshops</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <hr style="border-color:rgba(255,255,255,.15);">
+    <div class="mobile-controls-row">
+        <button class="icon-btn" id="mobile-rtl-toggle"><i class="fas fa-language"></i> RTL</button>
+        <button class="icon-btn" id="mobile-theme-toggle"><i class="fas fa-moon theme-icon"></i> Theme</button>
+    </div>
+    <a href="login.html" class="btn btn-primary" style="margin-top:8px;">Login</a>
+  </div>
+
+  <main>
+
+    <!-- Page Hero -->
+    <div class="page-hero services"
+      style="background-image: url('assets/images/pricing-hero.jpg');">
+      <h1>Workshop Rates & Classes</h1>
+      <p>Professional shaping workshops, repair lessons, and expert restoration rates.</p>
+    </div>
+
+    <!-- Shaping & Repair Workshops Section -->
+    <section class="animate-on-scroll">
+      <h2>Shaping & Repair Workshops</h2>
+      <p class="section-subheading">Learn the craft of surfboard building, glassing, and professional ding repair from our master craftsmen.</p>
+      
+      <div class="pricing-dark-grid">
+        <!-- Workshop 1 -->
+        <div class="pricing-dark-card fade-in">
+          <h3>Ding Repair Workshop</h3>
+          <div class="price">$150<span>/3-hour session</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Learn rail & ding glassing</li>
+            <li><i class="fas fa-check-circle"></i> Pigment & resin tint blending</li>
+            <li><i class="fas fa-check-circle"></i> Professional sanding tools</li>
+            <li><i class="fas fa-check-circle"></i> Take-home repair kit included</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;">Book Session</a>
+        </div>
+
+        <!-- Workshop 2 (Featured) -->
+        <div class="pricing-dark-card featured fade-in">
+          <div class="wave-badge">PRIMIUM</div>
+          <h3>Glassing & Finish Course</h3>
+          <div class="price">$290<span>/full-day class</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Hands-on fiberglass lamination</li>
+            <li><i class="fas fa-check-circle"></i> Hotcoat application techniques</li>
+            <li><i class="fas fa-check-circle"></i> Fin box routing & installation</li>
+            <li><i class="fas fa-check-circle"></i> Sanding & high gloss polishing</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;">Enroll Now</a>
+        </div>
+
+        <!-- Workshop 3 -->
+        <div class="pricing-dark-card fade-in">
+          <h3>Master Shaping Class</h3>
+          <div class="price">$850<span>/3-day course</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Design your template & rocker</li>
+            <li><i class="fas fa-check-circle"></i> 1-on-1 hand instruction</li>
+            <li><i class="fas fa-check-circle"></i> Glass & sand your own shape</li>
+            <li><i class="fas fa-check-circle"></i> Walk away with your  board</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;">Apply Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repair Pricing Grid -->
+    <section class="pricing-dark-section animate-on-scroll">
+      <h2>Workshop Ding Repair & Restoration Pricing</h2>
+      <p class="section-subheading">Transparent rates with no surprises. From basic touch-ups to major structural restores, we've got you covered in the bay.</p>
+
+      <div class="pricing-dark-grid">
+        <!-- Tier 1 -->
+        <div class="pricing-dark-card fade-in">
+          <h3>Rail Repairs</h3>
+          <div class="price">$45<span>/repair</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Minor dings (up to 3")  $45</li>
+            <li><i class="fas fa-check-circle"></i> Rail crack shatters from $75</li>
+            <li><i class="fas fa-check-circle"></i> Nose / Tail rebuilds from $90</li>
+            <li><i class="fas fa-check-circle"></i> Resin fill, sand, and smooth</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;">Book Repair</a>
+        </div>
+
+        <!-- Tier 2 (Featured) -->
+        <div class="pricing-dark-card featured fade-in">
+          <div class="wave-badge">POPULAR</div>
+          <h3>Rebuild Workshop </h3>
+          <div class="price">$85<span>/box</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Fin box replacements from $85</li>
+            <li><i class="fas fa-check-circle"></i> FCS II, Futures, and Boxes</li>
+            <li><i class="fas fa-check-circle"></i> Snapped board rebuilds $150</li>
+            <li><i class="fas fa-check-circle"></i> Delamination repairs $110</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;">Get Estimate</a>
+        </div>
+
+        <!-- Tier 3 -->
+        <div class="pricing-dark-card fade-in">
+          <h3>Special Services</h3>
+          <div class="price">$180<span>/board</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Full board restorations $180</li>
+            <li><i class="fas fa-check-circle"></i> Vacuum waterlog: $65</li>
+            <li><i class="fas fa-check-circle"></i> Carbon tail patch: $65</li>
+            <li><i class="fas fa-check-circle"></i> High gloss coat & polish</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;">Request Quote</a>
+        </div>
+      </div>
+
+      <!-- Cost Estimator Inside Dark Section -->
+      <div class="pricing-dark-calc-wrapper fade-in">
+        <h3 style="text-align:center;">Interactive Repair Estimator</h3>
+        <p style="text-align:center; font-size:0.92rem; margin-bottom:24px;">Select your parameters to get a quick estimate on your board restoration.</p>
+        <form id="price-calc">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px;">
+            <div class="form-group">
+              <label for="board-type">Board Construction</label>
+              <select id="board-type">
+                <option value="">-- Select Board Construction --</option>
+                <option value="shortboard">Shortboard / Fish (PU/Poly) (+$30)</option>
+                <option value="longboard">Longboard / Gun (PU/Poly) (+$50)</option>
+                <option value="fish">Shortboard / Fish (EPS/Epoxy) (+$35)</option>
+                <option value="gun">Longboard / Gun (EPS/Epoxy) (+$70)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="repair-type">Repair Service</label>
+              <select id="repair-type">
+                <option value="">-- Select Service --</option>
+                <option value="ding">Minor Ding Repair (+$45)</option>
+                <option value="fin">Fin Box Replacement (+$85)</option>
+                <option value="snap">Snapped Board / Crease Rebuild (+$150)</option>
+                <option value="delam">Delamination Repair (+$110)</option>
+                <option value="restore">Full Restorations (+$180)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="extra">Add-on Services</label>
+              <select id="extra">
+                <option value="">-- None (+$0) --</option>
+                <option value="tint">Custom Color / Tint Match (+$30)</option>
+                <option value="carbon">Carbon Tail Patch Reinforcement (+$60)</option>
+                <option value="rush">Rush Service (24-Hour Turnaround) (+$80)</option>
+              </select>
+            </div>
+          </div>
+        </form>
+        <div class="calc-result">
+          <div style="font-size:0.9rem; opacity:0.8; margin-bottom:5px;">Estimated Total</div>
+          <div class="price" id="calc-result">$0</div>
+          <div style="font-size:0.75rem; opacity:0.8; margin-top:5px;">*Final quote provided after physical inspection of foam and glass core.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion Section -->
+    <section class="faq-section animate-on-scroll">
+      <h2>Frequently Asked Questions</h2>
+      <p class="section-subheading">Common questions about our professional ding repair process, lead times, and materials.</p>
+      
+      <div class="faq-container">
+        <!-- FAQ 1 -->
+        <div class="faq-item fade-in">
+          <div class="faq-question">
+            <span>How do you handle waterlogged surfboards?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>If a surfboard is ridden after a ding has cracked the glass, the foam core will absorb seawater. We place waterlogged boards in our custom vacuum-drying chamber to extract 100% of the trapped moisture from the foam before sealing it. Repairing a damp board will seal moisture inside, leading to foam rot, yellowing, and eventual delamination.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="faq-item fade-in">
+          <div class="faq-question">
+            <span>Can you perfectly match custom resin tints and graphics?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Yes. Our ding repair technicians hand-blend pigments into our laminating resins to match standard and custom tints. We also perform foam staining for older boards. While absolute invisibility can depend on the age of the board and UV fading, we pride ourselves on making repairs virtually seamless and structurally superior.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="faq-item fade-in">
+          <div class="faq-question">
+            <span>Do you repair both Epoxy (EPS) and Polyester (PU) surfboards?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Absolutely. We use high-quality Polyester resins for standard PU boards, and premium Epoxy resins for EPS/Epoxy constructions. It is critical to use Epoxy resin on EPS boards because standard polyester resin has solvents that will instantly melt EPS polystyrene foam. Our workshop tracks board constructions carefully to ensure compatible materials are used.</p>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="faq-item fade-in">
+          <div class="faq-question">
+            <span>What is your typical turnaround time?</span>
+            <i class="fas fa-chevron-down"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Our standard repair turnaround is 2 to 3 business days, allowing for proper cure and sanding times. If you have a trip or an upcoming swell, we offer a Rush Service (24-Hour Turnaround) add-on for a surcharge of $80, subject to technician availability and drying requirements.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Repair Booking CTA -->
+    <section style="background:var(--secondary);" class="animate-on-scroll">
+      <h2>Book a Repair Consultation</h2>
+      <p class="section-subheading">Bring your board by the workshop or request a pickup for a professional diagnostic and quote.</p>
+      <div style="display: flex; gap: 16px; justify-content: center; align-items: center; flex-wrap: wrap; margin-top: 32px;">
+        <a href="contact.html" class="btn btn-primary">Schedule Pickup / Drop-off</a>
+        <a href="contact.html" class="btn btn-outline">Contact Shaper</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; text-decoration: none;">
+                    <svg class="logo" viewBox="0 0 100 100" style="width: 52px; height: 52px; flex-shrink: 0;">
+                        <defs>
+                            <linearGradient id="logo-grad-footer" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#C47A2C" />
+                                <stop offset="40%" stop-color="#DE9447" />
+                                <stop offset="100%" stop-color="#F9D29F" />
+                            </linearGradient>
+                            <filter id="shadow-footer" x="-20%" y="-20%" width="140%" height="140%">
+                                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3" />
+                            </filter>
+                        </defs>
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad-footer)" stroke-width="3"
+                            stroke-linecap="round" />
+                        <path
+                            d="M 15,65 C 25,65 35,50 48,38 C 58,28 72,25 83,32 C 70,15 54,16 43,28 C 32,40 22,55 15,55 Z"
+                            fill="url(#logo-grad-footer)" filter="url(#shadow-footer)" />
+                        <path
+                            d="M 22,75 C 32,75 42,62 52,50 C 62,38 74,34 82,39 C 71,25 58,26 49,38 C 40,50 30,65 22,65 Z"
+                            fill="url(#logo-grad-footer)" fill-opacity="0.45" />
+                        <g transform="rotate(-20, 50, 50)" filter="url(#shadow-footer)">
+                            <path d="M 50,8 C 38,28 36,68 50,92 Z" fill="#914D12" />
+                            <path d="M 50,8 C 62,28 64,68 50,92 Z" fill="url(#logo-grad-footer)" />
+                            <line x1="50" y1="8" x2="50" y2="92" stroke="#FFFFFF" stroke-width="2" />
+                            <line x1="44" y1="58" x2="56" y2="58" stroke="#FFFFFF" stroke-width="1.5"
+                                stroke-opacity="0.8" />
+                            <line x1="43" y1="66" x2="57" y2="66" stroke="#FFFFFF" stroke-width="1.5"
+                                stroke-opacity="0.8" />
+                        </g>
+                    </svg>
+                    <span class="brand-name">SURFBOARD</span>
+                </a>
+                <p style="font-size: 0.9rem; margin-bottom: 24px;">Crafting excellence for the ocean since
+                    1998. Your destination for premium shapes and expert repairs.</p>
+                <div class="social-links" style="display: flex; gap: 15px;">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-x"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="pricing.html">Repair Pricing</a></li>
+                    <li><a href="workshops.html">Workshops</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact Us</h4>
+                <p style="font-size: 0.9rem;"><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> 123 Ocean
+                    Drive, Malibu</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-envelope" style="margin-right: 8px;"></i>
+                    info@surfboard.com</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-phone" style="margin-right: 8px;"></i> (555) 123-4567</p>
+            </div>
+            <div class="footer-links">
+                <h4>Newsletter</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 16px;">Subscribe for shaping tips and workshop
+                    updates.</p>
+                <form action="#" style="display: flex; flex-direction: column; gap: 10px;">
+                    <input type="email" placeholder="Your Email"
+                        style="padding: 10px; border-radius: 8px; border: none; outline: none;">
+                    <button class="btn btn-primary" style="padding: 10px; font-size: 0.9rem;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Surfboard Shaping & Repair. All rights reserved.</p>
+        </div>
+    </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Real-time Repair Calculator Logic
+    const calcForm = document.getElementById('price-calc');
+    if (calcForm) {
+      const updatePrice = () => {
+        const board = document.getElementById('board-type').value;
+        const repair = document.getElementById('repair-type').value;
+        const extra = document.getElementById('extra').value;
+        let price = 0;
+        
+        // Board Construction Add-on
+        if (board === 'shortboard') price += 30;
+        if (board === 'longboard') price += 50;
+        if (board === 'fish') price += 35;
+        if (board === 'gun') price += 70;
+        
+        // Repair Type
+        if (repair === 'ding') price += 45;
+        if (repair === 'fin') price += 85;
+        if (repair === 'snap') price += 150;
+        if (repair === 'delam') price += 110;
+        if (repair === 'restore') price += 180;
+        
+        // Extras
+        if (extra === 'tint') price += 30;
+        if (extra === 'carbon') price += 60;
+        if (extra === 'rush') price += 80;
+        
+        document.getElementById('calc-result').textContent = '$' + price;
+      };
+      calcForm.addEventListener('change', updatePrice);
+    }
+
+    // FAQ Accordion Toggle JS
+    const faqItems = document.querySelectorAll('.faq-item');
+    faqItems.forEach(item => {
+      const question = item.querySelector('.faq-question');
+      question.addEventListener('click', () => {
+        const isActive = item.classList.contains('active');
+        // Close other items
+        faqItems.forEach(i => i.classList.remove('active'));
+        if (!isActive) {
+          item.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

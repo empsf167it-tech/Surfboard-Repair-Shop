@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services | Surfboard – Shaping, Repair & Glassing</title>
+  <meta name="description"
+    content="Explore Surfboard's full range of services: custom board shaping, professional ding repair, expert glassing, and consultation booking.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark-mode.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <style>
+    /* Service Cards */
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    @media (max-width: 1024px) {
+      .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .service-grid .service-card:last-child:nth-child(odd) {
+        grid-column: 1 / span 2;
+        justify-self: center;
+        width: calc(50% - 16px);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+      .service-grid .service-card:last-child:nth-child(odd) {
+        grid-column: auto;
+        justify-self: stretch;
+        width: 100%;
+      }
+    }
+
+    .service-card {
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+    }
+
+    .service-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .service-body {
+      padding: 32px;
+      text-align: center;
+    }
+
+    .service-body i {
+      font-size: 2rem;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    /* Case Studies */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 36px;
+      margin-top: 48px;
+    }
+
+    .case-card {
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .case-images {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .case-images img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .case-label {
+      text-align: center;
+      font-size: .75rem;
+      font-weight: 700;
+      padding: 6px;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .case-body {
+      padding: 28px;
+      text-align: center;
+    }
+
+    /* Calculator */
+    .calc-box {
+      max-width: 600px;
+      margin: 48px auto 0;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 48px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-group select,
+    .form-group input {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #eee;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-group select:focus,
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .calc-result {
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      margin-top: 24px;
+    }
+
+    .calc-result .price {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    /* Booking Placeholder */
+    .booking-box {
+      max-width: 700px;
+      margin: 48px auto 0;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 48px;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .calendar-placeholder {
+      border: 2px dashed var(--accent);
+      border-radius: var(--radius);
+      padding: 60px;
+      margin: 28px 0;
+      background: #faf8f5;
+    }
+
+    @media (max-width: 480px) {
+      .booking-box {
+        padding: 32px 16px;
+      }
+
+      .calendar-placeholder {
+        padding: 32px 12px;
+      }
+
+      .case-grid {
+        grid-template-columns: 1fr;
+        margin-right: 0;
+      }
+    }
+
+    /* Calendar Integration */
+    .calendar-wrapper {
+      display: flex;
+      gap: 40px;
+      text-align: left;
+      flex-wrap: wrap;
+    }
+
+    .calendar-sidebar {
+      flex: 1;
+      min-width: 280px;
+      padding: 24px;
+      background: #faf8f5;
+      border-radius: 15px;
+      border: 1px solid #eee;
+    }
+
+    .calendar-sidebar h3 {
+      text-align: center;
+      margin-bottom: 8px;
+      font-size: 1.5rem;
+    }
+
+    .calendar-sidebar p {
+      text-align: center;
+      margin: 0 0 24px;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+
+    .selected-info {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .selected-info div {
+      padding: 12px;
+      background: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid #eee;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .selected-info div:hover {
+      background: #faf8f5;
+      border-color: var(--accent);
+    }
+
+    .selected-info i {
+      color: var(--accent);
+    }
+
+    .calendar-main {
+      flex: 2;
+      min-width: 300px;
+    }
+
+    .calendar-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .calendar-nav h4 {
+      margin: 0;
+      font-size: 1.2rem;
+    }
+
+    .calendar-grid-header {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: var(--gray);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .calendar-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+    }
+
+    .day {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border-radius: 10px;
+      font-weight: 500;
+      transition: var(--transition);
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+    }
+
+    .day:hover:not(.empty):not(.disabled) {
+      background: rgba(196, 122, 44, 0.1);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .day.active {
+      background: var(--accent) !important;
+      color: #fff !important;
+    }
+
+    .day.today {
+      color: var(--accent);
+      font-weight: 700;
+      text-decoration: underline;
+    }
+
+    .day.disabled {
+      color: #ccc;
+      cursor: not-allowed;
+    }
+
+    .day.empty {
+      cursor: default;
+    }
+
+    .time-selection {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid #eee;
+      animation: calendarFadeIn 0.4s ease-out;
+    }
+
+    .time-selection h5 {
+      text-align: left;
+      margin-bottom: 16px;
+      font-size: 1.1rem;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 12px;
+    }
+
+    .time-slot {
+      padding: 10px;
+      border: 1px solid #eee;
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.85rem;
+      transition: var(--transition);
+      text-align: center;
+      color: var(--primary);
+    }
+
+    .time-slot:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .time-slot.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    @keyframes calendarFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .calendar-wrapper {
+        flex-direction: column;
+      }
+
+      .calendar-sidebar {
+        order: 2;
+      }
+    }
+
+    /* --- Calendar Modal Popup Overlay --- */
+    .calendar-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(8px);
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .calendar-modal-overlay.active {
+      display: flex !important;
+      opacity: 1;
+    }
+
+    .calendar-modal-content {
+      background: var(--white);
+      border-radius: var(--radius);
+      width: 90%;
+      max-width: 500px;
+      padding: 36px 32px 32px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      transform: translateY(-30px);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-align: left;
+    }
+
+    .calendar-modal-overlay.active .calendar-modal-content {
+      transform: translateY(0);
+    }
+
+    .calendar-modal-close {
+      position: absolute;
+      top: 5px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.25rem;
+      color: var(--primary);
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.05);
+      z-index: 10;
+    }
+
+    .calendar-modal-close:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .calendar-modal-content .calendar-main {
+      width: 100% !important;
+      order: unset !important;
+    }
+
+    .calendar-modal-content .calendar-nav {
+      margin-top: 12px !important;
+    }
+
+    /* Dark mode support for Modal */
+    body.dark-mode .calendar-modal-content {
+      background-color: #1E1E1E !important;
+      border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    }
+
+    body.dark-mode .calendar-modal-close {
+      color: var(--white);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    body.dark-mode .calendar-modal-close:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    @media (max-width: 480px) {
+      .calendar-modal-content {
+        padding: 32px 16px 20px !important;
+        width: 94% !important;
+      }
+      .calendar-modal-content .calendar-main {
+        min-width: 0 !important;
+        width: 100% !important;
+      }
+      .calendar-days {
+        gap: 4px !important;
+      }
+      .day {
+        font-size: 0.85rem !important;
+      }
+      .calendar-grid-header {
+        font-size: 0.7rem !important;
+        letter-spacing: 0px !important;
+      }
+      .calendar-nav h4 {
+        font-size: 1rem !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="logo-container"
+        style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <svg class="logo" viewBox="0 0 100 100" style="width: 52px; height: 52px; flex-shrink: 0;">
+          <defs>
+            <linearGradient id="logo-grad-header" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C47A2C" />
+              <stop offset="40%" stop-color="#DE9447" />
+              <stop offset="100%" stop-color="#F9D29F" />
+            </linearGradient>
+            <filter id="shadow-header" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3" />
+            </filter>
+          </defs>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad-header)" stroke-width="3"
+            stroke-linecap="round" />
+          <path d="M 15,65 C 25,65 35,50 48,38 C 58,28 72,25 83,32 C 70,15 54,16 43,28 C 32,40 22,55 15,55 Z"
+            fill="url(#logo-grad-header)" filter="url(#shadow-header)" />
+          <path d="M 22,75 C 32,75 42,62 52,50 C 62,38 74,34 82,39 C 71,25 58,26 49,38 C 40,50 30,65 22,65 Z"
+            fill="url(#logo-grad-header)" fill-opacity="0.45" />
+          <g transform="rotate(-20, 50, 50)" filter="url(#shadow-header)">
+            <path d="M 50,8 C 38,28 36,68 50,92 Z" fill="#914D12" />
+            <path d="M 50,8 C 62,28 64,68 50,92 Z" fill="url(#logo-grad-header)" />
+            <line x1="50" y1="8" x2="50" y2="92" stroke="#FFFFFF" stroke-width="2" />
+            <line x1="44" y1="58" x2="56" y2="58" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8" />
+            <line x1="43" y1="66" x2="57" y2="66" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8" />
+          </g>
+        </svg>
+        <span class="brand-name">SURFBOARD</span>
+      </a>
+    </div>
+    <nav class="header-center">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="workshop-showcase.html" class="nav-link">Workshop Showcase</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+
+        <li><a href="services.html" class="nav-link active">Services</a></li>
+        <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+        <li><a href="workshops.html" class="nav-link">Workshops</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <div class="settings-dropdown">
+        <button class="icon-btn" id="settings-toggle" title="Settings"><i class="fas fa-cog"></i></button>
+        <div class="settings-menu">
+          <button class="settings-item" id="rtl-toggle" title="Toggle RTL">
+            <i class="fas fa-language"></i>
+            <span>RTL Mode</span>
+          </button>
+          <button class="settings-item" id="theme-toggle" title="Toggle Theme">
+            <i class="fas fa-moon theme-icon"></i>
+            <span>Dark Theme</span>
+          </button>
+        </div>
+      </div>
+      <a href="login.html" class="btn btn-primary btn-login">Login</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <div class="overlay"></div>
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="workshop-showcase.html" class="nav-link">Workshop Showcase</a>
+    <a href="about.html" class="nav-link">About</a>
+
+    <a href="services.html" class="nav-link active">Services</a>
+    <a href="pricing.html" class="nav-link">Pricing</a>
+    <a href="workshops.html" class="nav-link">Workshops</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <hr style="border-color:rgba(255,255,255,.15);">
+    <div class="mobile-controls-row">
+      <button class="icon-btn" id="mobile-rtl-toggle"><i class="fas fa-language"></i> RTL</button>
+      <button class="icon-btn" id="mobile-theme-toggle"><i class="fas fa-moon theme-icon"></i> Theme</button>
+    </div>
+    <a href="login.html" class="btn btn-primary" style="margin-top:8px;">Login</a>
+  </div>
+
+  <main>
+
+    <!-- Page Hero -->
+    <div class="page-hero services"
+      style="background-image: url('https://images.squarespace-cdn.com/content/v1/50b3bdc5e4b05036d3b1aa97/1519430134589-HD1OLKQ5172WRM17SI15/112A4497.jpg?format=2500w');">
+      <h1>Our Services</h1>
+      <p>Crafting Performance. Fixing Perfection. Every board handled with artisan care.</p>
+
+    </div>
+
+    <!-- Service Offerings -->
+    <section class="animate-on-scroll">
+      <h2>What We Do Best</h2>
+      <p class="section-subheading">From a first board to a competition gun — every service delivered with master-level
+        craft.</p>
+      <div class="service-grid">
+        <div class="service-card fade-in">
+          <img
+            src="https://images.squarespace-cdn.com/content/v1/5759b8fb20c64730ca99910f/1514698054260-AJG5AEXP2BDOO2230K44/fullsizeoutput_3b05.jpeg"
+            alt="Ding and Rail Repair">
+          <div class="service-body">
+            <h3>Rail Repair Workshops</h3>
+            <p>Expert rail rebuilds, crack glassing, and nose/tail impact restoration with professional color matching.
+              From $45.</p>
+            <a href="contact.html" class="btn btn-primary" style="margin-top:16px;">Book Workshop</a>
+          </div>
+        </div>
+        <div class="service-card fade-in">
+          <img src="https://www.thesurfboardwarehouse.com.au/cdn/shop/files/bottom-fins.png?v=1696318287"
+            alt="Fin Box Install">
+          <div class="service-body">
+            <h3>Fin Box Rebuilds</h3>
+            <p>Precision routing, structural foam reinjections, and seamless FCS II, Futures, or single fin box
+              replacements.</p>
+            <a href="contact.html" class="btn btn-primary" style="margin-top:16px;">Book Service</a>
+          </div>
+        </div>
+        <div class="service-card fade-in">
+          <img src="https://riverbreak.com/wp-content/uploads/How-to-fix-and-repair-a-surfboard-ding-620x350.jpg"
+            alt="Snapped Board Rebuild">
+          <div class="service-body">
+            <h3>Major Structural Rebuilds</h3>
+            <p>Dual-stringer reinforcement inserts, multi-layer fiberglass splices, and vacuum delamination
+              clamp-curing.</p>
+            <a href="contact.html" class="btn btn-primary" style="margin-top:16px;">Get Estimate</a>
+          </div>
+        </div>
+        <div class="service-card fade-in">
+          <img
+            src="https://static.wixstatic.com/media/abd183_7d977354a0a34d259d220e5daf1f6212~mv2.jpg/v1/fill/w_568,h_440,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/abd183_7d977354a0a34d259d220e5daf1f6212~mv2.jpg"
+            alt="Custom Board Shaping">
+          <div class="service-body">
+            <h3>Custom Board Shaping</h3>
+            <p>Work with our shapers to design a board tailored to your surf style, weight, and local break. Starting
+              from $600.</p>
+            <a href="contact.html" class="btn btn-primary" style="margin-top:16px;">Start Build</a>
+          </div>
+        </div>
+        <div class="service-card fade-in">
+          <img
+            src="https://cdn.shopify.com/s/files/1/0395/8151/5939/files/The_Surfboard_Studio_-_Contract_Glassing.jpg?v=1631598167"
+            alt="Glassing Services">
+          <div class="service-body">
+            <h3>Glassing Services</h3>
+            <p>Professional fiberglass lamination, hotcoat, and glosscoat for new builds and re-glass jobs. From $220.
+            </p>
+            <a href="contact.html" class="btn btn-primary" style="margin-top:16px;">Get a Quote</a>
+          </div>
+        </div>
+        <div class="service-card fade-in">
+          <img src="https://i.pinimg.com/1200x/ab/7a/41/ab7a416299035062d6507ae57a8a972a.jpg" alt="Consultation">
+          <div class="service-body">
+            <h3>Board Consultation</h3>
+            <p>In-person or virtual consultation with a master shaper. 1-hour session, $50 (credited toward your build).
+            </p>
+            <a href="contact.html" class="btn btn-primary" style="margin-top:16px;">Book Session</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 4 · PRICING (Dark Theme) ── -->
+    <section id="pricing" class="pricing-dark-section animate-on-scroll">
+      <h2>Ding Repair Pricing</h2>
+      <p class="section-subheading">Transparent rates with no surprises. Minor cracks to major restorations, we've got
+        you covered.</p>
+
+      <div class="pricing-dark-grid">
+        <div class="pricing-dark-card fade-in">
+          <h3>Minor Ding</h3>
+          <div class="price">$45<span>/repair</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Up to 3-inch crack</li>
+            <li><i class="fas fa-check-circle"></i> Resin fill & sand</li>
+            <li><i class="fas fa-check-circle"></i> Color match included</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;">Book Repair</a>
+        </div>
+        <div class="pricing-dark-card featured fade-in">
+          <div class="wave-badge">POPULAR</div>
+          <h3>Full Restoration</h3>
+          <div class="price">$180<span>/board</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Multiple ding repair</li>
+            <li><i class="fas fa-check-circle"></i> Fin box inspection</li>
+            <li><i class="fas fa-check-circle"></i> Re-glass sections</li>
+          </ul>
+          <a href="contact.html" class="btn btn-primary" style="width:100%;">Get Started</a>
+        </div>
+        <div class="pricing-dark-card fade-in">
+          <h3>Custom Glass Job</h3>
+          <div class="price">$320<span>/board</span></div>
+          <ul class="pricing-dark-features">
+            <li><i class="fas fa-check-circle"></i> Full laminate strip</li>
+            <li><i class="fas fa-check-circle"></i> 4+4 / 6+6 oz glass</li>
+            <li><i class="fas fa-check-circle"></i> Hotcoat & polish</li>
+          </ul>
+          <a href="contact.html" class="btn btn-outline" style="width:100%;">Request Quote</a>
+        </div>
+      </div>
+
+      <!-- Cost Estimator Inside Dark Section -->
+      <div class="pricing-dark-calc-wrapper fade-in">
+        <h3 style="text-align:center;">Repair Cost Estimator</h3>
+        <p style="text-align:center; font-size:0.92rem; margin-bottom:24px;">Select your parameters to get a quick
+          estimate on your board restoration.</p>
+        <form id="price-calc">
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:20px;">
+            <div class="form-group">
+              <label for="board-type">Board Type</label>
+              <select id="board-type">
+                <option value="">-- Select Board --</option>
+                <option value="shortboard">Shortboard (&lt; 7'0")</option>
+                <option value="longboard">Longboard (&gt; 8'0")</option>
+                <option value="fish">Fish / Funboard</option>
+                <option value="gun">Big Wave Gun</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="repair-type">Service Type</label>
+              <select id="repair-type">
+                <option value="">-- Select Service --</option>
+                <option value="ding">Minor Ding Repair</option>
+                <option value="fin">Fin Box Repair</option>
+                <option value="glassing">Full Glassing Job</option>
+                <option value="custom">Custom Shape (New Board)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="extra">Add-ons</label>
+              <select id="extra">
+                <option value="">-- None --</option>
+                <option value="tint">Color Tint (+$60)</option>
+                <option value="logo">Custom Logo (+$40)</option>
+                <option value="rush">Rush Job / 24hr (+$80)</option>
+              </select>
+            </div>
+          </div>
+        </form>
+        <div class="calc-result">
+          <div style="font-size:0.9rem; opacity:0.8; margin-bottom:5px;">Estimated Total</div>
+          <div class="price" id="calc-result">$0</div>
+          <div style="font-size:0.75rem; opacity:0.8; margin-top:5px;">*Final quote provided after in-person inspection.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Case Studies -->
+
+
+
+
+    <!-- Booking Section -->
+    <section style="background:var(--secondary);" class="animate-on-scroll">
+      <h2>Book a Consultation</h2>
+      <p class="section-subheading">Schedule time with one of our expert shapers to discuss your board project.</p>
+      <div class="booking-box fade-in">
+        <div class="calendar-wrapper">
+          <div class="calendar-sidebar">
+            <h3>Book Consultation</h3>
+            <p>Schedule a 1-on-1 session with our master shapers to discuss your project.</p>
+            <div class="selected-info">
+              <div id="display-date"><i class="far fa-calendar"></i> Select a date</div>
+              <div id="display-time"><i class="far fa-clock"></i> Select a time</div>
+            </div>
+            <button id="confirm-booking" class="btn btn-primary" disabled style="width: 100%; margin-top: 24px;">Confirm
+              Booking</button>
+            <p style="font-size: 0.75rem; margin-top: 16px; color: var(--gray);">* $50 deposit required to secure your
+              spot.</p>
+          </div>
+
+          <!-- Calendar Popup Modal Overlay -->
+          <div class="calendar-modal-overlay" id="calendar-modal">
+            <div class="calendar-modal-content">
+              <button class="calendar-modal-close" id="close-calendar-modal" aria-label="Close Modal"><i
+                  class="fas fa-times"></i></button>
+              <div class="calendar-main">
+                <div class="calendar-nav">
+                  <button id="prev-month" class="icon-btn"><i class="fas fa-chevron-left"></i></button>
+                  <h4 id="month-display">May 2026</h4>
+                  <button id="next-month" class="icon-btn"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-grid-header">
+                  <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+                </div>
+                <div id="calendar-days" class="calendar-days">
+                  <!-- Days injected by JS -->
+                </div>
+                <div id="time-selection" class="time-selection" style="display: none;">
+                  <h5>Available Time Slots</h5>
+                  <div class="time-grid">
+                    <button class="time-slot">09:00 AM</button>
+                    <button class="time-slot">10:30 AM</button>
+                    <button class="time-slot">01:00 PM</button>
+                    <button class="time-slot">02:30 PM</button>
+                    <button class="time-slot">04:00 PM</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+        <div class="footer-grid">
+            <div class="footer-logo">
+                <a href="index.html"
+                    style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; text-decoration: none;">
+                    <svg class="logo" viewBox="0 0 100 100" style="width: 52px; height: 52px; flex-shrink: 0;">
+                        <defs>
+                            <linearGradient id="logo-grad-footer" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#C47A2C" />
+                                <stop offset="40%" stop-color="#DE9447" />
+                                <stop offset="100%" stop-color="#F9D29F" />
+                            </linearGradient>
+                            <filter id="shadow-footer" x="-20%" y="-20%" width="140%" height="140%">
+                                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3" />
+                            </filter>
+                        </defs>
+                        <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad-footer)" stroke-width="3"
+                            stroke-linecap="round" />
+                        <path
+                            d="M 15,65 C 25,65 35,50 48,38 C 58,28 72,25 83,32 C 70,15 54,16 43,28 C 32,40 22,55 15,55 Z"
+                            fill="url(#logo-grad-footer)" filter="url(#shadow-footer)" />
+                        <path
+                            d="M 22,75 C 32,75 42,62 52,50 C 62,38 74,34 82,39 C 71,25 58,26 49,38 C 40,50 30,65 22,65 Z"
+                            fill="url(#logo-grad-footer)" fill-opacity="0.45" />
+                        <g transform="rotate(-20, 50, 50)" filter="url(#shadow-footer)">
+                            <path d="M 50,8 C 38,28 36,68 50,92 Z" fill="#914D12" />
+                            <path d="M 50,8 C 62,28 64,68 50,92 Z" fill="url(#logo-grad-footer)" />
+                            <line x1="50" y1="8" x2="50" y2="92" stroke="#FFFFFF" stroke-width="2" />
+                            <line x1="44" y1="58" x2="56" y2="58" stroke="#FFFFFF" stroke-width="1.5"
+                                stroke-opacity="0.8" />
+                            <line x1="43" y1="66" x2="57" y2="66" stroke="#FFFFFF" stroke-width="1.5"
+                                stroke-opacity="0.8" />
+                        </g>
+                    </svg>
+                    <span class="brand-name">SURFBOARD</span>
+                </a>
+                <p style="font-size: 0.9rem; margin-bottom: 24px;">Crafting excellence for the ocean since
+                    1998. Your destination for premium shapes and expert repairs.</p>
+                <div class="social-links" style="display: flex; gap: 15px;">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-x"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="services.html">Our Services</a></li>
+                    <li><a href="pricing.html">Repair Pricing</a></li>
+                    <li><a href="workshops.html">Workshops</a></li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact Us</h4>
+                <p style="font-size: 0.9rem;"><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> 123 Ocean
+                    Drive, Malibu</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-envelope" style="margin-right: 8px;"></i>
+                    info@surfboard.com</p>
+                <p style="font-size: 0.9rem;"><i class="fas fa-phone" style="margin-right: 8px;"></i> (555) 123-4567</p>
+            </div>
+            <div class="footer-links">
+                <h4>Newsletter</h4>
+                <p style="font-size: 0.85rem; margin-bottom: 16px;">Subscribe for shaping tips and workshop
+                    updates.</p>
+                <form action="#" style="display: flex; flex-direction: column; gap: 10px;">
+                    <input type="email" placeholder="Your Email"
+                        style="padding: 10px; border-radius: 8px; border: none; outline: none;">
+                    <button class="btn btn-primary" style="padding: 10px; font-size: 0.9rem;">Subscribe</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Surfboard Shaping & Repair. All rights reserved.</p>
+        </div>
+    </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Extended calculator with extras
+    const calc = document.getElementById('price-calc');
+    if (calc) {
+      const updatePrice = () => {
+        const board = document.getElementById('board-type').value;
+        const repair = document.getElementById('repair-type').value;
+        const extra = document.getElementById('extra').value;
+        let price = 0;
+        if (board === 'shortboard') price += 30;
+        if (board === 'longboard') price += 50;
+        if (board === 'fish') price += 35;
+        if (board === 'gun') price += 70;
+        if (repair === 'ding') price += 45;
+        if (repair === 'fin') price += 80;
+        if (repair === 'glassing') price += 200;
+        if (repair === 'custom') price += 600;
+        if (extra === 'tint') price += 60;
+        if (extra === 'logo') price += 40;
+        if (extra === 'rush') price += 80;
+        document.getElementById('calc-result').textContent = '$' + price;
+      };
+      calc.addEventListener('change', updatePrice);
+    }
+
+    // Calendar Logic
+    const monthNames = ["January", "February", "March", "April", "May", "June",
+      "July", "August", "September", "October", "November", "December"];
+
+    let currentDate = new Date();
+    let selectedDate = null;
+    let selectedTime = null;
+
+    const renderCalendar = () => {
+      const year = currentDate.getFullYear();
+      const month = currentDate.getMonth();
+
+      const monthDisplay = document.getElementById('month-display');
+      if (!monthDisplay) return;
+
+      monthDisplay.textContent = `${monthNames[month]} ${year}`;
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      const calendarDays = document.getElementById('calendar-days');
+      calendarDays.innerHTML = '';
+
+      // Empty slots for previous month
+      for (let i = 0; i < firstDay; i++) {
+        const emptyDiv = document.createElement('div');
+        emptyDiv.classList.add('day', 'empty');
+        calendarDays.appendChild(emptyDiv);
+      }
+
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      for (let i = 1; i <= daysInMonth; i++) {
+        const dayDiv = document.createElement('div');
+        dayDiv.classList.add('day');
+        dayDiv.textContent = i;
+
+        const dateObj = new Date(year, month, i);
+
+        if (dateObj < today) {
+          dayDiv.classList.add('disabled');
+        } else {
+          if (dateObj.toDateString() === today.toDateString()) {
+            dayDiv.classList.add('today');
+          }
+
+          if (selectedDate && dateObj.toDateString() === selectedDate.toDateString()) {
+            dayDiv.classList.add('active');
+          }
+
+          dayDiv.addEventListener('click', () => {
+            selectedDate = dateObj;
+            renderCalendar();
+            showTimeSlots();
+            updateBookingInfo();
+          });
+        }
+
+        calendarDays.appendChild(dayDiv);
+      }
+    };
+
+    const showTimeSlots = () => {
+      const timeSelection = document.getElementById('time-selection');
+      const calendarDays = document.getElementById('calendar-days');
+      const calendarNav = document.querySelector('.calendar-nav');
+      const calendarHeader = document.querySelector('.calendar-grid-header');
+
+      if (!timeSelection) return;
+
+      // Hide calendar parts to show "only" the time selection
+      if (calendarDays) calendarDays.style.display = 'none';
+      if (calendarNav) calendarNav.style.display = 'none';
+      if (calendarHeader) calendarHeader.style.display = 'none';
+
+      timeSelection.style.display = 'block';
+
+      // Add a back button if it doesn't exist
+      if (!document.getElementById('back-to-calendar')) {
+        const backBtn = document.createElement('button');
+        backBtn.id = 'back-to-calendar';
+        backBtn.className = 'btn btn-outline';
+        backBtn.style.marginBottom = '20px';
+        backBtn.style.width = '100%';
+        backBtn.innerHTML = '<i class="fas fa-chevron-left"></i> Change Date';
+        backBtn.onclick = () => {
+          timeSelection.style.display = 'none';
+          if (calendarDays) calendarDays.style.display = 'grid';
+          if (calendarNav) calendarNav.style.display = 'flex';
+          if (calendarHeader) calendarHeader.style.display = 'grid';
+        };
+        timeSelection.insertBefore(backBtn, timeSelection.firstChild);
+      }
+
+      const slots = document.querySelectorAll('.time-slot');
+      slots.forEach(slot => {
+        slot.classList.remove('active');
+        if (selectedTime && slot.textContent === selectedTime) {
+          slot.classList.add('active');
+        }
+
+        slot.onclick = () => {
+          slots.forEach(s => s.classList.remove('active'));
+          slot.classList.add('active');
+          selectedTime = slot.textContent;
+          updateBookingInfo();
+
+          // Auto close modal on time selection
+          const modal = document.getElementById('calendar-modal');
+          if (modal) modal.classList.remove('active');
+        };
+      });
+    };
+
+    const updateBookingInfo = () => {
+      const displayDate = document.getElementById('display-date');
+      const displayTime = document.getElementById('display-time');
+      const confirmBtn = document.getElementById('confirm-booking');
+
+      if (selectedDate) {
+        displayDate.innerHTML = `<i class="far fa-calendar"></i> ${selectedDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}`;
+      }
+
+      if (selectedTime) {
+        displayTime.innerHTML = `<i class="far fa-clock"></i> ${selectedTime}`;
+        confirmBtn.disabled = false;
+        confirmBtn.innerHTML = `Confirm for ${selectedTime}`;
+      }
+    };
+
+    // --- Dynamic Tab-like Booking Toggles ---
+    const displayDateEl = document.getElementById('display-date');
+    const displayTimeEl = document.getElementById('display-time');
+
+    if (displayDateEl && displayTimeEl) {
+      displayDateEl.addEventListener('click', () => {
+        const timeSelection = document.getElementById('time-selection');
+        const calendarDays = document.getElementById('calendar-days');
+        const calendarNav = document.querySelector('.calendar-nav');
+        const calendarHeader = document.querySelector('.calendar-grid-header');
+        const modal = document.getElementById('calendar-modal');
+
+        if (modal) modal.classList.add('active');
+        if (timeSelection) timeSelection.style.display = 'none';
+        if (calendarDays) calendarDays.style.display = 'grid';
+        if (calendarNav) calendarNav.style.display = 'flex';
+        if (calendarHeader) calendarHeader.style.display = 'grid';
+      });
+
+      displayTimeEl.addEventListener('click', () => {
+        if (selectedDate) {
+          const modal = document.getElementById('calendar-modal');
+          if (modal) modal.classList.add('active');
+          showTimeSlots();
+        } else {
+          alert('Please select a date first!');
+        }
+      });
+    }
+
+
+    // Close Modal Events
+    const closeModalBtn = document.getElementById('close-calendar-modal');
+    const modalOverlay = document.getElementById('calendar-modal');
+
+    if (closeModalBtn && modalOverlay) {
+      closeModalBtn.addEventListener('click', () => {
+        modalOverlay.classList.remove('active');
+      });
+
+      modalOverlay.addEventListener('click', (e) => {
+        if (e.target === modalOverlay) {
+          modalOverlay.classList.remove('active');
+        }
+      });
+    }
+
+    const prevBtn = document.getElementById('prev-month');
+    const nextBtn = document.getElementById('next-month');
+
+    if (prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        renderCalendar();
+      });
+
+      nextBtn.addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        renderCalendar();
+      });
+    }
+
+    renderCalendar();
+
+    // Confirm Booking Action
+    const confirmBtn = document.getElementById('confirm-booking');
+    if (confirmBtn) {
+      confirmBtn.addEventListener('click', () => {
+        const dateStr = selectedDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+        alert(`Booking Confirmed!\nDate: ${dateStr}\nTime: ${selectedTime}\n\nYou will be redirected to the payment gateway.`);
+        window.location.href = 'contact.html';
+      });
+    }
+  </script>
+</body>
+
+</html>

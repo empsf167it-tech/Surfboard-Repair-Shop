@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surfboard | Workshop Showcase – Board Gallery & Pricing</title>
+  <meta name="description"
+    content="Explore Surfboard's gallery of finished shapes, blank selection guide, and transparent repair pricing for all board types.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/dark-mode.css">
+  <link rel="stylesheet" href="assets/css/rtl.css">
+  <style>
+    /* ─── Gallery Grid ─── */
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .gallery-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      aspect-ratio: 1 / 1;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform .4s ease;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .75));
+      color: #fff;
+      padding: 16px;
+      font-size: .9rem;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    @media(max-width:768px) {
+      .gallery-masonry {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery-masonry .gallery-item:last-child {
+        grid-column: 1 / span 2;
+        justify-self: center;
+        width: calc(50% - 12px);
+      }
+    }
+
+    @media(max-width:480px) {
+      .gallery-masonry {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-masonry .gallery-item:last-child {
+        grid-column: auto;
+        width: 100%;
+        justify-self: stretch;
+      }
+    }
+
+    /* ─── Pricing Table ─── */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .pricing-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 48px 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: var(--transition);
+      border: 2px solid transparent;
+    }
+
+    .pricing-card h3,
+    .pricing-card .price,
+    .pricing-card .pricing-features li {
+      color: var(--primary);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--accent);
+      transform: translateY(-10px);
+      position: relative;
+    }
+
+    .pricing-card.featured .wave-badge {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      margin-bottom: 0 !important;
+      z-index: 10;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent);
+    }
+
+    @media(max-width:768px) {
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pricing-grid .pricing-card:last-child {
+        grid-column: 1 / span 2;
+        justify-self: center;
+        width: calc(50% - 16px);
+      }
+    }
+
+    @media(max-width:480px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .pricing-grid .pricing-card:last-child {
+        grid-column: auto;
+        width: 100%;
+      }
+    }
+
+    .price {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .price span {
+      font-size: 1rem;
+      color: var(--gray);
+    }
+
+    .pricing-features {
+      list-style: none;
+      margin: 24px 0;
+      text-align: left;
+      width: 100%;
+    }
+
+    .pricing-features li {
+      padding: 8px 0;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .pricing-features li i {
+      color: var(--accent);
+    }
+
+    /* ─── Blank Selection ─── */
+    .blank-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+
+    .blank-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .blank-card:hover {
+      transform: translateY(-6px);
+    }
+
+    .blank-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .blank-info {
+      padding: 24px;
+    }
+
+    .blank-tag {
+      background: var(--accent);
+      color: #fff;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: .78rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    @media(max-width:768px) {
+      .blank-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .blank-grid .blank-card:last-child {
+        grid-column: 1 / span 2;
+        justify-self: center;
+        width: calc(50% - 14px);
+      }
+    }
+
+    @media(max-width:480px) {
+      .blank-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .blank-grid .blank-card:last-child {
+        grid-column: auto;
+        width: 100%;
+      }
+    }
+
+    /* ─── Process Timeline ─── */
+    .timeline {
+      position: relative;
+      max-width: 800px;
+      margin: 48px auto 0;
+    }
+
+    .timeline::before {
+      display: none !important;
+    }
+
+    .tl-item {
+      display: flex;
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    /* Numbers always stay on the left */
+    .tl-dot {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tl-content {
+      flex: 1;
+      background: #fff;
+      padding: 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .tl-content h3 {
+      text-align: center;
+    }
+
+    .tl-content p {
+      text-align: center;
+      margin: 0;
+      max-width: none;
+    }
+
+    @media(max-width:360px) {
+      .tl-item {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .tl-content {
+        text-align: center;
+      }
+
+      .tl-content h3,
+      .tl-content p {
+        text-align: center;
+      }
+    }
+
+    /* ─── Stats Strip ─── */
+    .stats-strip {
+      background: var(--accent);
+      color: #fff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      padding: 60px 5%;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: .9rem;
+      opacity: .85;
+    }
+
+    /* ─── CTA2 ─── */
+    .cta2 {
+      background: var(--bg-light);
+      text-align: center;
+      padding: 100px 5%;
+      transition: var(--transition);
+    }
+
+    .cta2 h2 {
+      color: var(--primary);
+    }
+
+    .cta2 p {
+      color: var(--text-light);
+    }
+
+    /* ─── Hero 2 Asymmetric Split ─── */
+
+
+
+    /* ─── Workshop Capabilities ─── */
+    .capabilities-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+
+    .capability-card {
+      background: var(--white);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: var(--transition);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .capability-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent);
+    }
+
+    .capability-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: calc(var(--radius) / 2);
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+
+    .capability-icon {
+      font-size: 2.2rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+      text-align: center;
+      display: inline-flex;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .capability-card h3 {
+      text-align: center;
+      font-size: 1.25rem;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .capability-card p {
+      text-align: center;
+      font-size: 0.92rem;
+      color: var(--text-light);
+      margin-bottom: 0;
+      max-width: none;
+      width: 100%;
+    }
+
+    .dark-mode .capability-card {
+      background: var(--bg-dark);
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .dark-mode .capability-card p {
+      color: var(--text-dark);
+    }
+
+    @media (max-width: 1440px) {
+      .capability-card img {
+        aspect-ratio: 1 / 1 !important;
+        height: auto !important;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .capabilities-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .capabilities-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+
+
+    .tl-content {
+      background: var(--white);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      text-align: left;
+      padding: 24px 32px;
+    }
+
+    .tl-content h3 {
+      text-align: left;
+      margin-bottom: 8px;
+    }
+
+    .tl-content p {
+      text-align: left;
+    }
+
+    .dark-mode .tl-content {
+      background: var(--bg-dark);
+      border-color: rgba(255, 255, 255, 0.05);
+    }
+
+
+
+    /* ─── Testimonials Grid for Home 2 ─── */
+    .testimonials-dark-section {
+      background: var(--bg-light);
+      transition: var(--transition);
+    }
+
+    .dark-mode .testimonials-dark-section {
+      background: var(--bg-dark);
+    }
+
+    .testimonials-list-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .testimonial-bubble-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 36px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      position: relative;
+    }
+
+    .testimonial-bubble-card::before {
+      content: '"';
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      font-size: 5rem;
+      color: rgba(196, 122, 44, 0.08);
+      font-family: serif;
+      line-height: 1;
+    }
+
+    .testimonial-bubble-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .testimonial-bubble-card p {
+      text-align: left;
+      font-style: italic;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .testimonial-user-profile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .testimonial-user-profile img {
+      width: 50px !important;
+      height: 50px !important;
+      border-radius: 50% !important;
+      object-fit: cover;
+      margin: 0 !important;
+    }
+
+    .testimonial-user-info {
+      text-align: left;
+    }
+
+    .testimonial-user-info h4 {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--primary);
+      text-align: left;
+    }
+
+    .testimonial-user-info span {
+      font-size: 0.8rem;
+      color: var(--gray);
+    }
+
+    .dark-mode .testimonial-bubble-card {
+      background: var(--bg-dark);
+      border-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .dark-mode .testimonial-bubble-card p {
+      color: var(--text-dark);
+    }
+
+    @media (max-width: 991px) {
+      .testimonials-list-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+      .testimonials-list-grid .testimonial-bubble-card:last-child {
+        grid-column: 1 / span 2 !important;
+        justify-self: center !important;
+        width: calc(50% - 16px) !important;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .testimonials-list-grid {
+        grid-template-columns: 1fr !important;
+      }
+      .testimonials-list-grid .testimonial-bubble-card:last-child {
+        grid-column: auto !important;
+        width: 100% !important;
+        justify-self: stretch !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ═══ HEADER ═══ -->
+  <header>
+    <div class="header-left">
+      <a href="index.html" class="logo-container"
+        style="display: flex; align-items: center; gap: 12px; text-decoration: none;">
+        <svg class="logo" viewBox="0 0 100 100" style="width: 52px; height: 52px; flex-shrink: 0;">
+          <defs>
+            <linearGradient id="logo-grad-header" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C47A2C" />
+              <stop offset="40%" stop-color="#DE9447" />
+              <stop offset="100%" stop-color="#F9D29F" />
+            </linearGradient>
+            <filter id="shadow-header" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3" />
+            </filter>
+          </defs>
+          <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad-header)" stroke-width="3"
+            stroke-linecap="round" />
+          <path d="M 15,65 C 25,65 35,50 48,38 C 58,28 72,25 83,32 C 70,15 54,16 43,28 C 32,40 22,55 15,55 Z"
+            fill="url(#logo-grad-header)" filter="url(#shadow-header)" />
+          <path d="M 22,75 C 32,75 42,62 52,50 C 62,38 74,34 82,39 C 71,25 58,26 49,38 C 40,50 30,65 22,65 Z"
+            fill="url(#logo-grad-header)" fill-opacity="0.45" />
+          <g transform="rotate(-20, 50, 50)" filter="url(#shadow-header)">
+            <path d="M 50,8 C 38,28 36,68 50,92 Z" fill="#914D12" />
+            <path d="M 50,8 C 62,28 64,68 50,92 Z" fill="url(#logo-grad-header)" />
+            <line x1="50" y1="8" x2="50" y2="92" stroke="#FFFFFF" stroke-width="2" />
+            <line x1="44" y1="58" x2="56" y2="58" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8" />
+            <line x1="43" y1="66" x2="57" y2="66" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8" />
+          </g>
+        </svg>
+        <span class="brand-name">SURFBOARD</span>
+      </a>
+    </div>
+    <nav class="header-center">
+      <ul class="nav-menu">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="workshop-showcase.html" class="nav-link active">Workshop Showcase</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="services.html" class="nav-link">Services</a></li>
+        <li><a href="pricing.html" class="nav-link">Pricing</a></li>
+        <li><a href="workshops.html" class="nav-link">Workshops</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-right">
+      <div class="settings-dropdown">
+        <button class="icon-btn" id="settings-toggle" title="Settings"><i class="fas fa-cog"></i></button>
+        <div class="settings-menu">
+          <button class="settings-item" id="rtl-toggle" title="Toggle RTL">
+            <i class="fas fa-language"></i>
+            <span>RTL Mode</span>
+          </button>
+          <button class="settings-item" id="theme-toggle" title="Toggle Theme">
+            <i class="fas fa-moon theme-icon"></i>
+            <span>Dark Theme</span>
+          </button>
+        </div>
+      </div>
+      <a href="login.html" class="btn btn-primary btn-login">Login</a>
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="overlay"></div>
+  <div class="mobile-nav">
+    <a href="index.html" class="nav-link">Home</a>
+    <a href="workshop-showcase.html" class="nav-link active">Workshop Showcase</a>
+    <a href="about.html" class="nav-link">About</a>
+    <a href="services.html" class="nav-link">Services</a>
+    <a href="pricing.html" class="nav-link">Pricing</a>
+    <a href="workshops.html" class="nav-link">Workshops</a>
+    <a href="gallery.html" class="nav-link">Gallery</a>
+    <a href="contact.html" class="nav-link">Contact</a>
+    <hr>
+    <div class="mobile-controls-row">
+      <button class="icon-btn" id="mobile-rtl-toggle"><i class="fas fa-language"></i> RTL</button>
+      <button class="icon-btn" id="mobile-theme-toggle"><i class="fas fa-moon theme-icon"></i> Theme</button>
+    </div>
+    <a href="login.html" class="btn btn-primary">Login</a>
+  </div>
+
+  <main>
+
+    <!-- ── SECTION 1 · HERO ── -->
+    <section class="hero"
+      style="background-image: url('https://www.ondanovasurf.com/cdn/shop/files/workshop-working.jpg?v=1751413140&width=3000');">
+      <div class="wave-badge">MALIBU WORKSHOP</div>
+      <h1 class="fade-in">Artisan Surf Repair <br class="hero-br">& <span style="color:var(--accent);">Custom Shaping</span></h1>
+      <p class="fade-in">Premium ding restorations, carbon structural reinforcements, and custom board templates shaped by surfers who have ridden every break on the planet.</p>
+      <div class="hero-btns fade-in">
+        <a href="services.html#pricing" class="btn btn-primary">See Repair Rates</a>
+        <a href="#gallery" class="btn btn-outline">Browse Shapes Gallery</a>
+      </div>
+    </section>
+
+    <!-- ── STATS STRIP (Moved below Hero) ── -->
+    <div class="stats-strip">
+      <div class="stat">
+        <div class="stat-num">1,200+</div>
+        <div class="stat-label">Boards Repaired</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">25+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Happy Surfers</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">48hr</div>
+        <div class="stat-label">Avg Repair Time</div>
+      </div>
+    </div>
+
+    <!-- ── SECTION 2 · WORKSHOP CAPABILITIES ── -->
+    <section id="capabilities" class="animate-on-scroll">
+      <h2>Workshop Capabilities & Craft</h2>
+      <p class="section-subheading">Our workshop combines old-school hand-tool details with modern glassing techniques
+        for outstanding durability.</p>
+      <div class="capabilities-grid">
+        <div class="capability-card fade-in">
+          <img src="https://www.shape3d.com/Images/New/APS%20DinoD.png" alt="Shaping Bay">
+          <h3>CNC & Hand-Shaping Bay</h3>
+          <p>We combine digital accuracy with master hand-finished rails for perfect rocker lines and foil profiles.</p>
+        </div>
+        <div class="capability-card fade-in">
+          <img src="https://i.pinimg.com/736x/b8/83/2c/b8832c922b343dc60347084b9abd250f.jpg" alt="Color Lab">
+          <h3>Color Match Lab</h3>
+          <p>Custom resin pigments and acrylic spray systems to match your board's original vintage tint or neon fade.</p>
+        </div>
+        <div class="capability-card fade-in">
+          <img src="https://i.pinimg.com/1200x/57/dd/42/57dd421ad29a7c14d6215f2b981ce37b.jpg" alt="Glassing">
+          <h3>Vacuum Bag</h3>
+          <p>Advanced epoxy sandwich lamination techniques ensuring high impact resistance and optimal flex memory.</p>
+        </div>
+        <div class="capability-card fade-in">
+          <img src="https://i.pinimg.com/1200x/e8/e1/4e/e8e14ed8f360e5d5201cd78df26cc0e2.jpg" alt="Fin Align">
+          <h3>Fin Alignment Jigs</h3>
+          <p>Precision routing systems and original templates for FCS II, Futures, and glass-on fin installations.</p>
+        </div>
+        <div class="capability-card fade-in">
+          <img src="https://i.pinimg.com/736x/e5/ef/bf/e5efbf5a2d2d9088df18b4cd87fe5ea7.jpg" alt="Carbon">
+          <h3>Carbon tail reinforcement</h3>
+          <p>Strategic carbon patches on tail rails to reduce impact fractures and add drive to your board snaps.</p>
+        </div>
+        <div class="capability-card fade-in">
+          <img src="assets/images/fast-turnaround.jpg" alt="Fast Turnaround">
+          <h3>Fast swell turnaround</h3>
+          <p>Emergency ding services to get you back in the water for the next tide. Standard repairs completed in 48 hours.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 3 · DING REPAIR PROCESS ── -->
+    <section id="process" class="bg-secondary animate-on-scroll">
+      <h2>Ding Repair & Shaping Process</h2>
+      <p class="section-subheading">From structural foam preps to high-grit glass polish — here is how we handle your
+        board restoration.</p>
+      <div class="timeline">
+        <div class="tl-item fade-in">
+          <div class="tl-dot">01</div>
+          <div class="tl-content">
+            <h3>Damage Inspection & Dry-Out</h3>
+            <p>We examine the foam core for water logging and completely dry it out in our climate-controlled bay to
+              prevent future delamination.</p>
+          </div>
+        </div>
+        <div class="tl-item fade-in">
+          <div class="tl-dot">02</div>
+          <div class="tl-content">
+            <h3>Foam Core Prep & Fill</h3>
+            <p>Shattered glass is cut away and the core is rebuilt using matching density polyurethane or polystyrene
+              foam inserts.</p>
+          </div>
+        </div>
+        <div class="tl-item fade-in">
+          <div class="tl-dot">03</div>
+          <div class="tl-content">
+            <h3>Fiberglass Lamination</h3>
+            <p>Layers of premium aerial fiberglass cloth are laid down and laminated with matching polyester or epoxy
+              resins for structural strength.</p>
+          </div>
+        </div>
+        <div class="tl-item fade-in">
+          <div class="tl-dot">04</div>
+          <div class="tl-content">
+            <h3>Hotcoating & Color Match</h3>
+            <p>A sealing hotcoat is applied, followed by custom pigment sprays to match original color schemes, logos,
+              and deck styles.</p>
+          </div>
+        </div>
+        <div class="tl-item fade-in">
+          <div class="tl-dot">05</div>
+          <div class="tl-content">
+            <h3>Sanding & Polishing</h3>
+            <p>The repair is progressively hand-sanded from 120 up to 1500 grit, then machine-buffed for a completely
+              seamless gloss finish.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ── SECTION 5 · GALLERY ── -->
+    <section id="gallery" class="animate-on-scroll">
+      <h2>Repair & Shape Showcase</h2>
+      <p class="section-subheading">Hand-crafted boards and professional restoration repairs that prove performance and
+        aesthetic beauty.</p>
+      <div class="gallery-masonry">
+        <div class="gallery-item fade-in">
+          <img src="https://www.newsofthearea.com.au/wp-content/uploads/2024/10/SPORT_longboard_AB_PY.jpg"
+            alt="Custom Longboard">
+          <div class="gallery-caption">Classic Longboard · EPS Blank</div>
+        </div>
+        <div class="gallery-item fade-in">
+          <img src="assets/images/shortboard-workshops.jpg" alt="Shortboard Workshops">
+          <div class="gallery-caption">Shortboard Workshops</div>
+        </div>
+        <div class="gallery-item fade-in">
+          <img src="assets/images/custom-restoration.jpg" alt="Custom Board Restoration Hub">
+          <div class="gallery-caption">Custom Board Restoration Hub</div>
+        </div>
+        <div class="gallery-item fade-in">
+          <img src="assets/images/pro-ding-repair.jpg" alt="Pro Ding Repair Studio">
+          <div class="gallery-caption">Pro Ding Repair Studio</div>
+        </div>
+        <div class="gallery-item fade-in">
+          <img src="assets/images/wave-rider-lab.jpg" alt="Wave Rider Repair Lab">
+          <div class="gallery-caption">Wave Rider Repair Lab</div>
+        </div>
+        <div class="gallery-item fade-in">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTW7DKwmHDQj__cPvpeQQUF-SfA-2n2Dam6-Q&s"
+            alt="Mid-Length">
+          <div class="gallery-caption">Surfboard Shape & Repair Bay</div>
+        </div>
+        <div class="gallery-item fade-in">
+          <img
+            src="https://i.ytimg.com/vi/aEn8kENXQzE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLB8_x59hAkbtKccobJsUWqEiV2o4Q"
+            alt="Shortboard">
+          <div class="gallery-caption">Handcrafted Board Fixes</div>
+        </div>
+        <div class="gallery-item fade-in">
+          <img
+            src="https://static.vecteezy.com/system/resources/thumbnails/039/902/054/small/young-surfer-having-fun-enjoying-a-surf-day-at-sunset-time-extreme-sport-lifestyle-people-concept-photo.jpg"
+            alt="Funboard">
+          <div class="gallery-caption">Ocean Board Service Center</div>
+        </div>
+        <div class="gallery-item fade-in">
+          <img
+            src="https://i0.wp.com/texasartandsoul.com/wp-content/uploads/2021/06/Featured-Photo-For-Blog-6.png?resize=1080%2C675&ssl=1"
+            alt="Custom">
+          <div class="gallery-caption">Performance Surf Repair Zone</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 6 · TESTIMONIALS (Dark/Light bubble cards) ── -->
+    <section id="testimonials" class="testimonials-dark-section animate-on-scroll">
+      <h2>Surfers Testimonials</h2>
+      <p class="section-subheading">Hear what our local Malibu surfers and competition riders say about our workshop
+        repairs and custom shapes.</p>
+      <div class="testimonials-list-grid">
+        <div class="testimonial-bubble-card fade-in">
+          <p>"The best repair shop in CA. They color matched the resin on my vintage board perfectly. You can't even see
+            where the rail crack was!"</p>
+          <div class="testimonial-user-profile">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Alex Johnson">
+            <div class="testimonial-user-info">
+              <h4>Alex Johnson</h4>
+              <span>Malibu Local</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-bubble-card fade-in">
+          <p>"My custom single-fin is a masterpiece. It paddles incredibly well and holds beautifully in steep waves.
+            Shaper understood exactly what I needed."</p>
+          <div class="testimonial-user-profile">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Miller">
+            <div class="testimonial-user-info">
+              <h4>Sarah Miller</h4>
+              <span>Point Surf Rider</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-bubble-card fade-in">
+          <p>"Quick, reliable, and extremely professional. Broke my fin box during a swell, and they had it routed and
+            rebuilt in 24 hours. Phenomenal work!"</p>
+          <div class="testimonial-user-profile">
+            <img src="https://randomuser.me/api/portraits/men/85.jpg" alt="Mike Peters">
+            <div class="testimonial-user-info">
+              <h4>Mike Peters</h4>
+              <span>Competition Surfer</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── SECTION 7 · CTA ── -->
+
+    <section class="cta2">
+      <h2>Ready to Get Back in the Water?</h2>
+      <p class="section-subheading">Whether you need a minor rail repair or a full custom shapes package, our workshop
+        is ready.</p>
+      <div style="display:flex;gap:20px;justify-content:center;margin-top:32px;flex-wrap:wrap;">
+        <a href="contact.html" class="btn btn-primary">Book Consultation</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-logo">
+        <a href="index.html"
+          style="display: flex; align-items: center; gap: 12px; margin-bottom: 20px; text-decoration: none;">
+          <svg class="logo" viewBox="0 0 100 100" style="width: 52px; height: 52px; flex-shrink: 0;">
+            <defs>
+              <linearGradient id="logo-grad-footer" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#C47A2C" />
+                <stop offset="40%" stop-color="#DE9447" />
+                <stop offset="100%" stop-color="#F9D29F" />
+              </linearGradient>
+              <filter id="shadow-footer" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.3" />
+              </filter>
+            </defs>
+            <circle cx="50" cy="50" r="45" fill="none" stroke="url(#logo-grad-footer)" stroke-width="3"
+              stroke-linecap="round" />
+            <path d="M 15,65 C 25,65 35,50 48,38 C 58,28 72,25 83,32 C 70,15 54,16 43,28 C 32,40 22,55 15,55 Z"
+              fill="url(#logo-grad-footer)" filter="url(#shadow-footer)" />
+            <path d="M 22,75 C 32,75 42,62 52,50 C 62,38 74,34 82,39 C 71,25 58,26 49,38 C 40,50 30,65 22,65 Z"
+              fill="url(#logo-grad-footer)" fill-opacity="0.45" />
+            <g transform="rotate(-20, 50, 50)" filter="url(#shadow-footer)">
+              <path d="M 50,8 C 38,28 36,68 50,92 Z" fill="#914D12" />
+              <path d="M 50,8 C 62,28 64,68 50,92 Z" fill="url(#logo-grad-footer)" />
+              <line x1="50" y1="8" x2="50" y2="92" stroke="#FFFFFF" stroke-width="2" />
+              <line x1="44" y1="58" x2="56" y2="58" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8" />
+              <line x1="43" y1="66" x2="57" y2="66" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.8" />
+            </g>
+          </svg>
+          <span class="brand-name">SURFBOARD</span>
+        </a>
+        <p style="font-size: 0.9rem; margin-bottom: 24px;">Crafting excellence for the ocean since
+          1998. Your destination for premium shapes and expert repairs.</p>
+        <div class="social-links" style="display: flex; gap: 15px;">
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-x"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Our Services</a></li>
+          <li><a href="pricing.html">Repair Pricing</a></li>
+          <li><a href="workshops.html">Workshops</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Contact Us</h4>
+        <p style="font-size: 0.9rem;"><i class="fas fa-map-marker-alt" style="margin-right: 8px;"></i> 123 Ocean
+          Drive, Malibu</p>
+        <p style="font-size: 0.9rem;"><i class="fas fa-envelope" style="margin-right: 8px;"></i>
+          info@surfboard.com</p>
+        <p style="font-size: 0.9rem;"><i class="fas fa-phone" style="margin-right: 8px;"></i> (555) 123-4567</p>
+      </div>
+      <div class="footer-links">
+        <h4>Newsletter</h4>
+        <p style="font-size: 0.85rem; margin-bottom: 16px;">Subscribe for shaping tips and workshop
+          updates.</p>
+        <form action="#" style="display: flex; flex-direction: column; gap: 10px;">
+          <input type="email" placeholder="Your Email"
+            style="padding: 10px; border-radius: 8px; border: none; outline: none;">
+          <button class="btn btn-primary" style="padding: 10px; font-size: 0.9rem;">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Surfboard Shaping & Repair. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
