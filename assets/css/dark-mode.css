@@ -115,6 +115,24 @@ body.dark-mode .mobile-nav {
     background-color: var(--primary);
 }
 
+body.dark-mode .mobile-dropdown-toggle {
+    color: var(--white) !important;
+}
+
+body.dark-mode .mobile-dropdown-toggle:hover {
+    color: var(--accent) !important;
+}
+
+body.dark-mode .mobile-nav-link-sub {
+    color: var(--white) !important;
+}
+
+body.dark-mode .mobile-nav-link-sub:hover,
+body.dark-mode .mobile-nav-link-sub.active {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--accent) !important;
+}
+
 body.dark-mode .mobile-nav hr {
     border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
 }

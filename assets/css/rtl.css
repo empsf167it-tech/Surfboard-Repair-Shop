@@ -73,6 +73,17 @@ body[dir="rtl"] {
     text-align: right !important;
 }
 
+[dir="rtl"] .mobile-dropdown-toggle {
+    text-align: right !important;
+    justify-content: flex-start !important;
+}
+
+[dir="rtl"] .mobile-nav-link-sub {
+    text-align: right !important;
+    padding-left: 12px !important;
+    padding-right: 28px !important;
+}
+
 /* Footer Grid & Columns Overrides */
 [dir="rtl"] .footer-grid {
     text-align: right !important;

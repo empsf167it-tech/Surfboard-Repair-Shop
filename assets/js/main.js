@@ -14,6 +14,27 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hamburger) hamburger.addEventListener('click', toggleMenu);
     if (overlay) overlay.addEventListener('click', toggleMenu);
 
+    // --- Mobile Dropdowns ---
+    const mobileDropdownToggles = document.querySelectorAll('.mobile-dropdown-toggle');
+    mobileDropdownToggles.forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const parent = toggle.closest('.mobile-nav-item-dropdown');
+            if (parent) {
+                parent.classList.toggle('active');
+            }
+        });
+    });
+
+    // Auto-expand mobile dropdown if a sub-link is active
+    const activeSubLink = document.querySelector('.mobile-submenu .mobile-nav-link-sub.active');
+    if (activeSubLink) {
+        const parentDropdown = activeSubLink.closest('.mobile-nav-item-dropdown');
+        if (parentDropdown) {
+            parentDropdown.classList.add('active');
+        }
+    }
+
     // --- Theme Toggle ---
     const themeBtn = document.getElementById('theme-toggle');
     const mobileThemeBtn = document.getElementById('mobile-theme-toggle');
