@@ -56,6 +56,22 @@ body.dark-mode .settings-item:hover {
     color: var(--accent) !important;
 }
 
+body.dark-mode .nav-submenu {
+    background: #1A1A1A !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+body.dark-mode .nav-link-sub {
+    color: var(--white) !important;
+}
+
+body.dark-mode .nav-link-sub:hover,
+body.dark-mode .nav-link-sub.active {
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: var(--accent) !important;
+}
+
 body.dark-mode .bg-secondary {
     background-color: #1A1A1A !important;
 }

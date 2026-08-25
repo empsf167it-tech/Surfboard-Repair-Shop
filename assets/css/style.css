@@ -6,6 +6,16 @@
     Spacing: 8px base unit
 */
 
+html {
+    font-size: 17px;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 18px;
+    }
+}
+
 :root {
     --primary: #1A1A1A;
     --secondary: #D6C3A3;
@@ -218,12 +228,15 @@ header {
 .header-center .nav-menu {
     display: flex;
     gap: 32px;
+    align-items: center;
 }
 
 .nav-link {
     font-weight: 500;
     color: var(--primary);
     font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
 }
 
 .nav-link:hover,
@@ -234,6 +247,80 @@ header {
 .nav-link.active {
     font-weight: 700;
 }
+
+/* Header Navigation Dropdown Menu */
+.nav-item-dropdown {
+    position: relative;
+}
+
+.dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.nav-submenu {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: var(--white);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: var(--shadow-hover);
+    border-radius: 12px;
+    padding: 8px 0;
+    min-width: 190px;
+    display: none;
+    flex-direction: column;
+    z-index: 1200;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+}
+
+.nav-submenu::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 0;
+    width: 100%;
+    height: 12px;
+    background: transparent;
+}
+
+.nav-submenu li {
+    width: 100%;
+}
+
+.nav-link-sub {
+    display: block;
+    padding: 8px 16px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--primary);
+    transition: var(--transition);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.nav-link-sub:hover,
+.nav-link-sub.active {
+    background: rgba(196, 122, 44, 0.08);
+    color: var(--accent);
+}
+
+.nav-item-dropdown:hover .nav-submenu {
+    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}
+
+[dir="rtl"] .nav-link-sub {
+    text-align: right;
+}
+
 
 .header-right {
     display: flex;
@@ -397,6 +484,15 @@ header {
     align-items: center;
     width: 100%;
     margin: 8px 0;
+}
+
+.mobile-controls-row .icon-btn {
+    width: auto;
+    flex: 1;
+    padding: 0 16px;
+    gap: 8px;
+    font-size: 0.9rem;
+    white-space: nowrap;
 }
 
 /* Custom Premium Select Dropdown Styles */
@@ -1747,6 +1843,10 @@ footer {
 .pricing-dark-card h3 {
   color: var(--primary) !important;
   margin-bottom: 12px;
+  min-height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .pricing-dark-card .price {
@@ -1754,6 +1854,11 @@ footer {
   font-size: 3rem;
   font-weight: 700;
   margin-bottom: 15px;
+  min-height: 4.2rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
 }
 
 .pricing-dark-card .price span {
@@ -1763,7 +1868,7 @@ footer {
 
 .pricing-dark-features {
   list-style: none;
-  margin: 20px auto 30px;
+  margin: 20px auto 24px;
   text-align: left;
   display: inline-block;
 }
@@ -1779,6 +1884,10 @@ footer {
 
 .pricing-dark-features li i {
   color: var(--accent) !important;
+}
+
+.pricing-dark-card .btn {
+  margin-top: auto;
 }
 
 /* ─── Pricing Calculator inside Pricing ─── */

@@ -102,10 +102,33 @@
       border: 2px solid transparent;
     }
 
-    .pricing-card h3,
-    .pricing-card .price,
+    .pricing-card h3 {
+      color: var(--primary);
+      min-height: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .pricing-card .price {
+      color: var(--primary);
+      font-size: 3rem;
+      font-weight: 700;
+      min-height: 4.2rem;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 15px;
+    }
+
     .pricing-card .pricing-features li {
       color: var(--primary);
+    }
+
+    .pricing-card .btn {
+      margin-top: auto;
     }
 
     .pricing-card.featured {
@@ -630,12 +653,17 @@
     <nav class="header-center">
       <ul class="nav-menu">
         <li><a href="index.html" class="nav-link">Home</a></li>
-        <li><a href="workshop-showcase.html" class="nav-link active">Workshop Showcase</a></li>
         <li><a href="about.html" class="nav-link">About</a></li>
         <li><a href="services.html" class="nav-link">Services</a></li>
         <li><a href="pricing.html" class="nav-link">Pricing</a></li>
-        <li><a href="workshops.html" class="nav-link">Workshops</a></li>
-        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li class="nav-item-dropdown">
+          <a href="#" class="nav-link dropdown-toggle active">Explore <i class="fas fa-chevron-down" style="font-size: 0.8rem;"></i></a>
+          <ul class="nav-submenu">
+            <li><a href="workshop-showcase.html" class="nav-link-sub active">Workshop Showcase</a></li>
+            <li><a href="workshops.html" class="nav-link-sub">Workshops</a></li>
+            <li><a href="gallery.html" class="nav-link-sub">Gallery</a></li>
+          </ul>
+        </li>
         <li><a href="contact.html" class="nav-link">Contact</a></li>
       </ul>
     </nav>

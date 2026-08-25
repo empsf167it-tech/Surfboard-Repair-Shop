@@ -46,19 +46,54 @@ document.addEventListener('DOMContentLoaded', () => {
     const rtlBtn = document.getElementById('rtl-toggle');
     const mobileRtlBtn = document.getElementById('mobile-rtl-toggle');
 
+    const updateRTLUI = (dir) => {
+        // Update Desktop Settings Button
+        const rtlToggleBtn = document.getElementById('rtl-toggle');
+        if (rtlToggleBtn) {
+            const span = rtlToggleBtn.querySelector('span');
+            const icon = rtlToggleBtn.querySelector('i');
+            if (dir === 'rtl') {
+                if (span) span.textContent = 'LTR Mode';
+                if (icon) {
+                    icon.className = 'fas fa-language';
+                }
+            } else {
+                if (span) span.textContent = 'RTL Mode';
+                if (icon) {
+                    icon.className = 'fas fa-language';
+                }
+            }
+        }
+
+        // Update Mobile Nav Button
+        const mobileRtlToggleBtn = document.getElementById('mobile-rtl-toggle');
+        if (mobileRtlToggleBtn) {
+            if (dir === 'rtl') {
+                mobileRtlToggleBtn.innerHTML = '<i class="fas fa-language"></i> LTR';
+            } else {
+                mobileRtlToggleBtn.innerHTML = '<i class="fas fa-language"></i> RTL';
+            }
+        }
+    };
+
     const toggleRTL = () => {
         const currentDir = document.documentElement.getAttribute('dir');
         const newDir = currentDir === 'rtl' ? 'ltr' : 'rtl';
         document.documentElement.setAttribute('dir', newDir);
         localStorage.setItem('dir', newDir);
+        updateRTLUI(newDir);
     };
 
     if (rtlBtn) rtlBtn.addEventListener('click', toggleRTL);
     if (mobileRtlBtn) mobileRtlBtn.addEventListener('click', toggleRTL);
 
     // Load saved direction
-    if (localStorage.getItem('dir') === 'rtl') {
+    const savedDir = localStorage.getItem('dir');
+    if (savedDir === 'rtl') {
         document.documentElement.setAttribute('dir', 'rtl');
+        updateRTLUI('rtl');
+    } else {
+        updateRTLUI('ltr');
     }
 
     // --- Settings Dropdown ---
